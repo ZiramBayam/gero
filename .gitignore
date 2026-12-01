@@ -1,0 +1,12 @@
+# Private planning and data
+/GERO_SPEC.md
+/*.local.json
+*.jks
+*.keystore
+
+# Local Android tooling and outputs
+/local.properties
+/.gradle/
+/.idea/
+/build/
+/app/build/
