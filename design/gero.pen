@@ -11342,7 +11342,7 @@
               "name": "Check-in fields",
               "width": "fill_container",
               "layout": "vertical",
-              "gap": 17,
+              "gap": 14,
               "children": [
                 {
                   "type": "frame",
@@ -11686,14 +11686,61 @@
                   "gap": 8,
                   "children": [
                     {
-                      "type": "text",
-                      "id": "Tc4bN",
-                      "name": "Sleep",
-                      "fill": "$v2-ink",
-                      "content": "Sleep",
-                      "fontFamily": "Manrope",
-                      "fontSize": 16,
-                      "fontWeight": "800"
+                      "type": "frame",
+                      "id": "Xyz20",
+                      "name": "Sleep heading",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Tc4bN",
+                          "name": "Sleep",
+                          "fill": "$v2-ink",
+                          "content": "Sleep",
+                          "fontFamily": "Manrope",
+                          "fontSize": 16,
+                          "fontWeight": "800"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "A60MEQ",
+                          "name": "Use times",
+                          "height": 48,
+                          "fill": "$v2-raised",
+                          "cornerRadius": 13,
+                          "gap": 6,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "zI52Q",
+                              "name": "clock-3",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "clock-3",
+                              "library": "lucide",
+                              "fill": "$v2-ink"
+                            },
+                            {
+                              "type": "text",
+                              "id": "Hb01K",
+                              "name": "Use times",
+                              "fill": "$v2-ink",
+                              "content": "Use times",
+                              "fontFamily": "Manrope",
+                              "fontSize": 13,
+                              "fontWeight": "800"
+                            }
+                          ]
+                        }
+                      ]
                     },
                     {
                       "type": "frame",
@@ -11743,6 +11790,43 @@
                       "fontFamily": "Manrope",
                       "fontSize": 12,
                       "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "n9IGAt",
+                  "name": "Movement comfort & note",
+                  "height": 48,
+                  "fill": "$v2-raised",
+                  "cornerRadius": 13,
+                  "gap": 6,
+                  "padding": [
+                    0,
+                    12
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "vc4Bu",
+                      "name": "chevron-right",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$v2-ink"
+                    },
+                    {
+                      "type": "text",
+                      "id": "srv7Y",
+                      "name": "Movement comfort & note",
+                      "fill": "$v2-ink",
+                      "content": "Movement comfort & note",
+                      "fontFamily": "Manrope",
+                      "fontSize": 13,
+                      "fontWeight": "800"
                     }
                   ]
                 }
@@ -21300,7 +21384,7 @@
               "name": "Check-in fields",
               "width": "fill_container",
               "layout": "vertical",
-              "gap": 17,
+              "gap": 14,
               "children": [
                 {
                   "type": "frame",
@@ -21644,14 +21728,61 @@
                   "gap": 8,
                   "children": [
                     {
-                      "type": "text",
-                      "id": "HpQYf",
-                      "name": "Sleep",
-                      "fill": "$v2-ink",
-                      "content": "Sleep",
-                      "fontFamily": "Manrope",
-                      "fontSize": 16,
-                      "fontWeight": "800"
+                      "type": "frame",
+                      "id": "pIuSZ",
+                      "name": "Sleep heading",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "HpQYf",
+                          "name": "Sleep",
+                          "fill": "$v2-ink",
+                          "content": "Sleep",
+                          "fontFamily": "Manrope",
+                          "fontSize": 16,
+                          "fontWeight": "800"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "H0n0U",
+                          "name": "Use times",
+                          "height": 48,
+                          "fill": "$v2-raised",
+                          "cornerRadius": 13,
+                          "gap": 6,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "dcLwg",
+                              "name": "clock-3",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "clock-3",
+                              "library": "lucide",
+                              "fill": "$v2-ink"
+                            },
+                            {
+                              "type": "text",
+                              "id": "rW8Rc",
+                              "name": "Use times",
+                              "fill": "$v2-ink",
+                              "content": "Use times",
+                              "fontFamily": "Manrope",
+                              "fontSize": 13,
+                              "fontWeight": "800"
+                            }
+                          ]
+                        }
+                      ]
                     },
                     {
                       "type": "frame",
@@ -21701,6 +21832,43 @@
                       "fontFamily": "Manrope",
                       "fontSize": 12,
                       "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ENNm5",
+                  "name": "Movement comfort & note",
+                  "height": 48,
+                  "fill": "$v2-raised",
+                  "cornerRadius": 13,
+                  "gap": 6,
+                  "padding": [
+                    0,
+                    12
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "WlYG5",
+                      "name": "chevron-right",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$v2-ink"
+                    },
+                    {
+                      "type": "text",
+                      "id": "w0XfE3",
+                      "name": "Movement comfort & note",
+                      "fill": "$v2-ink",
+                      "content": "Movement comfort & note",
+                      "fontFamily": "Manrope",
+                      "fontSize": 13,
+                      "fontWeight": "800"
                     }
                   ]
                 }
@@ -45100,6 +45268,3373 @@
                   "fontWeight": "750"
                 }
               ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "MDqFZ",
+      "x": 0,
+      "y": 10570,
+      "name": "Check-in · Sleep times",
+      "clip": true,
+      "width": 393,
+      "height": 876,
+      "fill": "$v2-base",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "gCman",
+          "name": "Android status",
+          "width": "fill_container",
+          "height": 33,
+          "padding": [
+            0,
+            21
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "b7xez",
+              "name": "09:41",
+              "fill": "$v2-ink",
+              "content": "09:41",
+              "fontFamily": "Manrope",
+              "fontSize": 12,
+              "fontWeight": "750"
+            },
+            {
+              "type": "frame",
+              "id": "GHw7r",
+              "name": "Android indicators",
+              "gap": 5,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "kkYQC",
+                  "name": "signal",
+                  "width": 13,
+                  "height": 13,
+                  "icon": "signal",
+                  "library": "lucide",
+                  "fill": "$v2-muted"
+                },
+                {
+                  "type": "icon",
+                  "id": "F6FfS",
+                  "name": "wifi",
+                  "width": 13,
+                  "height": 13,
+                  "icon": "wifi",
+                  "library": "lucide",
+                  "fill": "$v2-muted"
+                },
+                {
+                  "type": "icon",
+                  "id": "Gxwmv",
+                  "name": "battery-full",
+                  "width": 13,
+                  "height": 13,
+                  "icon": "battery-full",
+                  "library": "lucide",
+                  "fill": "$v2-muted"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "UkAF7",
+          "name": "Form page",
+          "width": "fill_container",
+          "height": 826,
+          "layout": "vertical",
+          "gap": 10,
+          "padding": [
+            10,
+            20,
+            21,
+            20
+          ],
+          "justifyContent": "space_between",
+          "children": [
+            {
+              "type": "frame",
+              "id": "Cu9zu",
+              "name": "Form fields",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 15,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "IfTYf",
+                  "name": "Screen header",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "khD80",
+                      "name": "Back",
+                      "width": 48,
+                      "height": 48,
+                      "fill": "$v2-raised",
+                      "cornerRadius": 12,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "T23NZO",
+                          "name": "arrow-left",
+                          "width": 19,
+                          "height": 19,
+                          "icon": "arrow-left",
+                          "library": "lucide",
+                          "fill": "$v2-ink"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "iIike",
+                      "name": "Sleep times",
+                      "fill": "$v2-ink",
+                      "content": "Sleep times",
+                      "fontFamily": "Manrope",
+                      "fontSize": 27,
+                      "fontWeight": "800",
+                      "letterSpacing": -0.7
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "oj9cT",
+                  "name": "Start",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "GYa1X",
+                      "name": "Start",
+                      "fill": "$v2-ink",
+                      "content": "Start",
+                      "fontFamily": "Manrope",
+                      "fontSize": 13,
+                      "fontWeight": "750"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "PHPxF",
+                      "name": "Start input",
+                      "width": "fill_container",
+                      "height": 52,
+                      "fill": "$v2-surface",
+                      "cornerRadius": 12,
+                      "stroke": "$v2-line",
+                      "strokeWidth": 1,
+                      "gap": 6,
+                      "padding": [
+                        0,
+                        13
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "EBOYa",
+                          "name": "Selasa, 1 Des · 23.30",
+                          "fill": "$v2-ink",
+                          "content": "Selasa, 1 Des · 23.30",
+                          "fontFamily": "Manrope",
+                          "fontSize": 14,
+                          "fontWeight": "750"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Z2P9o6",
+                          "name": "Edit ›",
+                          "fill": "$v2-muted",
+                          "content": "Edit ›",
+                          "fontFamily": "Manrope",
+                          "fontSize": 12,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "NREF1",
+                  "name": "Wake up",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "HOLqs",
+                      "name": "Wake up",
+                      "fill": "$v2-ink",
+                      "content": "Wake up",
+                      "fontFamily": "Manrope",
+                      "fontSize": 13,
+                      "fontWeight": "750"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "t7Spb0",
+                      "name": "Wake up input",
+                      "width": "fill_container",
+                      "height": 52,
+                      "fill": "$v2-surface",
+                      "cornerRadius": 12,
+                      "stroke": "$v2-line",
+                      "strokeWidth": 1,
+                      "gap": 6,
+                      "padding": [
+                        0,
+                        13
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "a1vPSx",
+                          "name": "Rabu, 2 Des · 06.00",
+                          "fill": "$v2-ink",
+                          "content": "Rabu, 2 Des · 06.00",
+                          "fontFamily": "Manrope",
+                          "fontSize": 14,
+                          "fontWeight": "750"
+                        },
+                        {
+                          "type": "text",
+                          "id": "DFP6F",
+                          "name": "Edit ›",
+                          "fill": "$v2-muted",
+                          "content": "Edit ›",
+                          "fontFamily": "Manrope",
+                          "fontSize": 12,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "k7Z0MY",
+                  "name": "6 jam 30 menit",
+                  "width": "fill_container",
+                  "fill": "$v2-surface",
+                  "cornerRadius": 13,
+                  "layout": "vertical",
+                  "gap": 5,
+                  "padding": 13,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "rfEtY",
+                      "name": "6 jam 30 menit",
+                      "fill": "$v2-ink",
+                      "content": "6 jam 30 menit",
+                      "fontFamily": "Manrope",
+                      "fontSize": 13,
+                      "fontWeight": "800"
+                    },
+                    {
+                      "type": "text",
+                      "id": "l4f4v",
+                      "name": "Berlaku untuk Rabu, 2 Desember, tanggal kamu bangun.",
+                      "fill": "$v2-muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Berlaku untuk Rabu, 2 Desember, tanggal kamu bangun.",
+                      "lineHeight": 1.38,
+                      "fontFamily": "Manrope",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "ukKw2",
+                  "name": "Waktu tidur masuk catatan setelah kamu simpan Check-in.",
+                  "fill": "$v2-muted",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Waktu tidur masuk catatan setelah kamu simpan Check-in.",
+                  "lineHeight": 1.38,
+                  "fontFamily": "Manrope",
+                  "fontSize": 12,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "vkDjI",
+              "name": "Form actions",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "tCC3o",
+                  "name": "Use these times",
+                  "width": "fill_container",
+                  "height": 48,
+                  "fill": "$v2-lime",
+                  "cornerRadius": 13,
+                  "gap": 6,
+                  "padding": [
+                    0,
+                    12
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "yd3A2",
+                      "name": "Use these times",
+                      "fill": "$v2-dark",
+                      "content": "Use these times",
+                      "fontFamily": "Manrope",
+                      "fontSize": 13,
+                      "fontWeight": "800"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "tmeES",
+                  "name": "Use estimated duration",
+                  "width": "fill_container",
+                  "height": 48,
+                  "fill": "$v2-raised",
+                  "cornerRadius": 13,
+                  "gap": 6,
+                  "padding": [
+                    0,
+                    12
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "R6LzFz",
+                      "name": "Use estimated duration",
+                      "fill": "$v2-ink",
+                      "content": "Use estimated duration",
+                      "fontFamily": "Manrope",
+                      "fontSize": 13,
+                      "fontWeight": "800"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "vKIuF",
+          "name": "Gesture area",
+          "width": "fill_container",
+          "height": 17,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "rectangle",
+              "cornerRadius": 2,
+              "id": "MR0tS",
+              "name": "Gesture handle",
+              "fill": "$v2-muted",
+              "width": 107,
+              "height": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "m8s784",
+      "x": 433,
+      "y": 10570,
+      "name": "Check-in · Invalid sleep times",
+      "clip": true,
+      "width": 393,
+      "height": 876,
+      "fill": "$v2-base",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "iw8SH",
+          "name": "Android status",
+          "width": "fill_container",
+          "height": 33,
+          "padding": [
+            0,
+            21
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "wX5Yt",
+              "name": "09:41",
+              "fill": "$v2-ink",
+              "content": "09:41",
+              "fontFamily": "Manrope",
+              "fontSize": 12,
+              "fontWeight": "750"
+            },
+            {
+              "type": "frame",
+              "id": "k4G8Ct",
+              "name": "Android indicators",
+              "gap": 5,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "i1Cq1",
+                  "name": "signal",
+                  "width": 13,
+                  "height": 13,
+                  "icon": "signal",
+                  "library": "lucide",
+                  "fill": "$v2-muted"
+                },
+                {
+                  "type": "icon",
+                  "id": "awqHj",
+                  "name": "wifi",
+                  "width": 13,
+                  "height": 13,
+                  "icon": "wifi",
+                  "library": "lucide",
+                  "fill": "$v2-muted"
+                },
+                {
+                  "type": "icon",
+                  "id": "TsRbZ",
+                  "name": "battery-full",
+                  "width": 13,
+                  "height": 13,
+                  "icon": "battery-full",
+                  "library": "lucide",
+                  "fill": "$v2-muted"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "l9TcT",
+          "name": "Form page",
+          "width": "fill_container",
+          "height": 826,
+          "layout": "vertical",
+          "gap": 10,
+          "padding": [
+            10,
+            20,
+            21,
+            20
+          ],
+          "justifyContent": "space_between",
+          "children": [
+            {
+              "type": "frame",
+              "id": "U5Epk",
+              "name": "Form fields",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 15,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "fIZY4",
+                  "name": "Screen header",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "S6nmV",
+                      "name": "Back",
+                      "width": 48,
+                      "height": 48,
+                      "fill": "$v2-raised",
+                      "cornerRadius": 12,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Mnadr",
+                          "name": "arrow-left",
+                          "width": 19,
+                          "height": 19,
+                          "icon": "arrow-left",
+                          "library": "lucide",
+                          "fill": "$v2-ink"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "Ns0ZI",
+                      "name": "Sleep times",
+                      "fill": "$v2-ink",
+                      "content": "Sleep times",
+                      "fontFamily": "Manrope",
+                      "fontSize": 27,
+                      "fontWeight": "800",
+                      "letterSpacing": -0.7
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "UohR3",
+                  "name": "Start",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "WWnQR",
+                      "name": "Start",
+                      "fill": "$v2-ink",
+                      "content": "Start",
+                      "fontFamily": "Manrope",
+                      "fontSize": 13,
+                      "fontWeight": "750"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "dXMi2",
+                      "name": "Start input",
+                      "width": "fill_container",
+                      "height": 52,
+                      "fill": "$v2-surface",
+                      "cornerRadius": 12,
+                      "stroke": "$v2-line",
+                      "strokeWidth": 1,
+                      "gap": 6,
+                      "padding": [
+                        0,
+                        13
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Zcci8",
+                          "name": "Rabu, 2 Des · 23.30",
+                          "fill": "$v2-ink",
+                          "content": "Rabu, 2 Des · 23.30",
+                          "fontFamily": "Manrope",
+                          "fontSize": 14,
+                          "fontWeight": "750"
+                        },
+                        {
+                          "type": "text",
+                          "id": "LlDEh",
+                          "name": "Edit ›",
+                          "fill": "$v2-muted",
+                          "content": "Edit ›",
+                          "fontFamily": "Manrope",
+                          "fontSize": 12,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "K5lOB",
+                  "name": "Wake up",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "oehGX",
+                      "name": "Wake up",
+                      "fill": "$v2-ink",
+                      "content": "Wake up",
+                      "fontFamily": "Manrope",
+                      "fontSize": 13,
+                      "fontWeight": "750"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "BhQQN",
+                      "name": "Wake up input",
+                      "width": "fill_container",
+                      "height": 52,
+                      "fill": "$v2-surface",
+                      "cornerRadius": 12,
+                      "stroke": "#EAAE9C",
+                      "strokeWidth": 1,
+                      "gap": 6,
+                      "padding": [
+                        0,
+                        13
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "sYS71",
+                          "name": "Rabu, 2 Des · 06.00",
+                          "fill": "$v2-ink",
+                          "content": "Rabu, 2 Des · 06.00",
+                          "fontFamily": "Manrope",
+                          "fontSize": 14,
+                          "fontWeight": "750"
+                        },
+                        {
+                          "type": "text",
+                          "id": "yCXfs",
+                          "name": "Edit ›",
+                          "fill": "$v2-muted",
+                          "content": "Edit ›",
+                          "fontFamily": "Manrope",
+                          "fontSize": 12,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "Y6J1g",
+                      "name": "Sleep time error",
+                      "fill": "#EAAE9C",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Waktu bangun harus setelah waktu mulai tidur. Cek tanggalnya.",
+                      "fontFamily": "Manrope",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "fcBG9",
+              "name": "Form actions",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "lqCig",
+                  "name": "Use these times",
+                  "width": "fill_container",
+                  "height": 48,
+                  "fill": "$v2-raised",
+                  "cornerRadius": 13,
+                  "gap": 6,
+                  "padding": [
+                    0,
+                    12
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "k7dQZ",
+                      "name": "Use these times",
+                      "fill": "$v2-muted",
+                      "content": "Use these times",
+                      "fontFamily": "Manrope",
+                      "fontSize": 13,
+                      "fontWeight": "800"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "RCdc0",
+                  "name": "Use estimated duration",
+                  "width": "fill_container",
+                  "height": 48,
+                  "fill": "$v2-raised",
+                  "cornerRadius": 13,
+                  "gap": 6,
+                  "padding": [
+                    0,
+                    12
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "xhRHE",
+                      "name": "Use estimated duration",
+                      "fill": "$v2-ink",
+                      "content": "Use estimated duration",
+                      "fontFamily": "Manrope",
+                      "fontSize": 13,
+                      "fontWeight": "800"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "m6UISH",
+          "name": "Gesture area",
+          "width": "fill_container",
+          "height": 17,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "rectangle",
+              "cornerRadius": 2,
+              "id": "FRh5s",
+              "name": "Gesture handle",
+              "fill": "$v2-muted",
+              "width": 107,
+              "height": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "ptOnM",
+      "x": 866,
+      "y": 10570,
+      "name": "Check-in · Sleep times added",
+      "clip": true,
+      "width": 393,
+      "height": 876,
+      "fill": "$v2-base",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "NwTP9",
+          "name": "System status",
+          "width": "fill_container",
+          "height": 33,
+          "padding": [
+            0,
+            22
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "vS4Qk",
+              "name": "09:41",
+              "fill": "$v2-ink",
+              "content": "09:41",
+              "fontFamily": "Manrope",
+              "fontSize": 12,
+              "fontWeight": "700"
+            },
+            {
+              "type": "frame",
+              "id": "M1SnH0",
+              "name": "Android indicators",
+              "gap": 5,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "UDycb",
+                  "name": "signal",
+                  "width": 13,
+                  "height": 13,
+                  "icon": "signal",
+                  "library": "lucide",
+                  "fill": "$v2-ink"
+                },
+                {
+                  "type": "icon",
+                  "id": "SlQOc",
+                  "name": "wifi",
+                  "width": 13,
+                  "height": 13,
+                  "icon": "wifi",
+                  "library": "lucide",
+                  "fill": "$v2-ink"
+                },
+                {
+                  "type": "icon",
+                  "id": "hNiEd",
+                  "name": "battery-full",
+                  "width": 13,
+                  "height": 13,
+                  "icon": "battery-full",
+                  "library": "lucide",
+                  "fill": "$v2-ink"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "PIbIX",
+          "name": "Daily check-in",
+          "width": "fill_container",
+          "height": 826,
+          "layout": "vertical",
+          "gap": 23,
+          "padding": [
+            17,
+            22,
+            20,
+            22
+          ],
+          "justifyContent": "space_between",
+          "children": [
+            {
+              "type": "frame",
+              "id": "kNrDU",
+              "name": "Check-in fields",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 14,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "OWVAE",
+                  "name": "Date and heading",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "o2FUo",
+                      "name": "Rabu, 2 Desember",
+                      "fill": "$v2-muted",
+                      "content": "Rabu, 2 Desember",
+                      "fontFamily": "Manrope",
+                      "fontSize": 12,
+                      "fontWeight": "750"
+                    },
+                    {
+                      "type": "text",
+                      "id": "velvM",
+                      "name": "Check in",
+                      "fill": "$v2-ink",
+                      "content": "Check in",
+                      "fontFamily": "Manrope",
+                      "fontSize": 42,
+                      "fontWeight": "800",
+                      "letterSpacing": -1.8
+                    },
+                    {
+                      "type": "text",
+                      "id": "QJyx4",
+                      "name": "Bagaimana kondisimu hari ini?",
+                      "fill": "$v2-muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Bagaimana kondisimu hari ini?",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Manrope",
+                      "fontSize": 16,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ucyH4",
+                  "name": "Gero companion",
+                  "width": "fill_container",
+                  "height": 133,
+                  "fill": "$v2-surface",
+                  "cornerRadius": 21,
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "T8vMi",
+                      "name": "Why check in",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "HzxsI",
+                          "name": "Rencana bisa disesuaikan dengan energimu.",
+                          "fill": "$v2-ink",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Rencana bisa disesuaikan dengan energimu.",
+                          "lineHeight": 1.35,
+                          "fontFamily": "Manrope",
+                          "fontSize": 15,
+                          "fontWeight": "750"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "z2Kolr",
+                      "name": "Focused gecko preview",
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "gero-gecko-busy.png",
+                        "mode": "contain"
+                      },
+                      "width": 109,
+                      "height": 109
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "k39lzh",
+                  "name": "Energy",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ubCOR",
+                      "name": "Energy",
+                      "fill": "$v2-ink",
+                      "content": "Energy",
+                      "fontFamily": "Manrope",
+                      "fontSize": 16,
+                      "fontWeight": "800"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "c0Aij",
+                      "name": "Energy choices",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "LfDHH",
+                          "name": "Good",
+                          "width": "fill_container",
+                          "height": 48,
+                          "fill": "$v2-lime",
+                          "cornerRadius": 12,
+                          "stroke": "$v2-lime",
+                          "strokeWidth": 1,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "LGpf1",
+                              "name": "Good",
+                              "fill": "$v2-dark",
+                              "content": "Good",
+                              "fontFamily": "Manrope",
+                              "fontSize": 13,
+                              "fontWeight": "750"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "GX6ey",
+                          "name": "Okay",
+                          "width": "fill_container",
+                          "height": 48,
+                          "fill": "$v2-raised",
+                          "cornerRadius": 12,
+                          "stroke": "$v2-line",
+                          "strokeWidth": 1,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "B71Xr",
+                              "name": "Okay",
+                              "fill": "$v2-ink",
+                              "content": "Okay",
+                              "fontFamily": "Manrope",
+                              "fontSize": 13,
+                              "fontWeight": "750"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "JhhvC",
+                          "name": "Low",
+                          "width": "fill_container",
+                          "height": 48,
+                          "fill": "$v2-raised",
+                          "cornerRadius": 12,
+                          "stroke": "$v2-line",
+                          "strokeWidth": 1,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "pmH3x",
+                              "name": "Low",
+                              "fill": "$v2-ink",
+                              "content": "Low",
+                              "fontFamily": "Manrope",
+                              "fontSize": 13,
+                              "fontWeight": "750"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "rHIoP",
+                  "name": "Day availability",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 5,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Afu52",
+                      "name": "Day availability",
+                      "fill": "$v2-ink",
+                      "content": "Day availability",
+                      "fontFamily": "Manrope",
+                      "fontSize": 16,
+                      "fontWeight": "800"
+                    },
+                    {
+                      "type": "text",
+                      "id": "OD26n",
+                      "name": "Waktu sempit? Pilih Busy.",
+                      "fill": "$v2-muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Waktu sempit? Pilih Busy.",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Manrope",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Iztve",
+                      "name": "Schedule choices",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "sYQNG",
+                          "name": "Normal",
+                          "width": "fill_container",
+                          "height": 48,
+                          "fill": "$v2-raised",
+                          "cornerRadius": 12,
+                          "stroke": "$v2-line",
+                          "strokeWidth": 1,
+                          "padding": [
+                            0,
+                            14
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "AbqIu",
+                              "name": "Normal",
+                              "fill": "$v2-ink",
+                              "content": "Normal",
+                              "fontFamily": "Manrope",
+                              "fontSize": 13,
+                              "fontWeight": "800"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "L6LjB",
+                          "name": "Busy",
+                          "width": "fill_container",
+                          "height": 48,
+                          "fill": "$v2-lime",
+                          "cornerRadius": 12,
+                          "stroke": "$v2-lime",
+                          "strokeWidth": 1,
+                          "padding": [
+                            0,
+                            14
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Wj43E",
+                              "name": "Busy",
+                              "fill": "$v2-dark",
+                              "content": "Busy",
+                              "fontFamily": "Manrope",
+                              "fontSize": 13,
+                              "fontWeight": "800"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "vp7uF",
+                          "name": "Recovery",
+                          "width": "fill_container",
+                          "height": 48,
+                          "fill": "$v2-raised",
+                          "cornerRadius": 12,
+                          "stroke": "$v2-line",
+                          "strokeWidth": 1,
+                          "padding": [
+                            0,
+                            14
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Dp14p",
+                              "name": "Recovery",
+                              "fill": "$v2-ink",
+                              "content": "Recovery",
+                              "fontFamily": "Manrope",
+                              "fontSize": 13,
+                              "fontWeight": "800"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "bIlVh",
+                  "name": "Sleep duration",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "q79rS",
+                      "name": "Sleep heading",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "jNSuk",
+                          "name": "Sleep",
+                          "fill": "$v2-ink",
+                          "content": "Sleep",
+                          "fontFamily": "Manrope",
+                          "fontSize": 16,
+                          "fontWeight": "800"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "l7iHc",
+                          "name": "Use times",
+                          "height": 48,
+                          "fill": "$v2-raised",
+                          "cornerRadius": 13,
+                          "gap": 6,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "Cv9ZC",
+                              "name": "clock-3",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "clock-3",
+                              "library": "lucide",
+                              "fill": "$v2-ink"
+                            },
+                            {
+                              "type": "text",
+                              "id": "ECkut",
+                              "name": "Edit times",
+                              "fill": "$v2-ink",
+                              "content": "Edit times",
+                              "fontFamily": "Manrope",
+                              "fontSize": 13,
+                              "fontWeight": "800"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ocQR6",
+                      "name": "Optional sleep duration",
+                      "width": "fill_container",
+                      "height": 54,
+                      "fill": "$v2-surface",
+                      "cornerRadius": 12,
+                      "stroke": "$v2-line",
+                      "strokeWidth": 1,
+                      "padding": [
+                        0,
+                        13
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "SO1kO",
+                          "name": "6 j 30 m",
+                          "fill": "$v2-muted",
+                          "content": "6 j 30 m",
+                          "fontFamily": "Manrope",
+                          "fontSize": 14,
+                          "fontWeight": "650"
+                        },
+                        {
+                          "type": "text",
+                          "id": "uDjuf",
+                          "name": "23.30–06.00",
+                          "fill": "$v2-muted",
+                          "content": "23.30–06.00",
+                          "fontFamily": "Manrope",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "rMo0f",
+                      "name": "Dari jam tidur dan bangun",
+                      "fill": "$v2-muted",
+                      "content": "Dari jam tidur dan bangun",
+                      "fontFamily": "Manrope",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "vntFP",
+                  "name": "Movement comfort & note",
+                  "height": 48,
+                  "fill": "$v2-raised",
+                  "cornerRadius": 13,
+                  "gap": 6,
+                  "padding": [
+                    0,
+                    12
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "WecnI",
+                      "name": "chevron-right",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$v2-ink"
+                    },
+                    {
+                      "type": "text",
+                      "id": "xHqFA",
+                      "name": "Movement comfort & note",
+                      "fill": "$v2-ink",
+                      "content": "Movement comfort & note",
+                      "fontFamily": "Manrope",
+                      "fontSize": 13,
+                      "fontWeight": "800"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "PHmgW",
+              "name": "Check-in actions",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "fO7Pr",
+                  "name": "Continue to Busy plan",
+                  "width": "fill_container",
+                  "height": 50,
+                  "fill": "$v2-lime",
+                  "cornerRadius": 13,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "vf2wM",
+                      "name": "Continue",
+                      "fill": "$v2-dark",
+                      "content": "Continue",
+                      "fontFamily": "Manrope",
+                      "fontSize": 14,
+                      "fontWeight": "800"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "UAoeq",
+                  "name": "Skip for today",
+                  "width": "fill_container",
+                  "height": 48,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "C3HqWX",
+                      "name": "Skip for today",
+                      "fill": "$v2-lime",
+                      "content": "Skip for today",
+                      "fontFamily": "Manrope",
+                      "fontSize": 14,
+                      "fontWeight": "800"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "IeAjt",
+          "name": "Gesture area",
+          "width": "fill_container",
+          "height": 17,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "rectangle",
+              "cornerRadius": 2,
+              "id": "MujY4",
+              "name": "Gesture handle",
+              "fill": "$v2-muted",
+              "width": 107,
+              "height": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "Iq6Wl",
+      "x": 1299,
+      "y": 10570,
+      "name": "Check-in · Movement comfort and note",
+      "clip": true,
+      "width": 393,
+      "height": 876,
+      "fill": "$v2-base",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "QumFF",
+          "name": "Android status",
+          "width": "fill_container",
+          "height": 33,
+          "padding": [
+            0,
+            21
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "b5EGu",
+              "name": "09:41",
+              "fill": "$v2-ink",
+              "content": "09:41",
+              "fontFamily": "Manrope",
+              "fontSize": 12,
+              "fontWeight": "750"
+            },
+            {
+              "type": "frame",
+              "id": "SvyXM",
+              "name": "Android indicators",
+              "gap": 5,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "QMxKT",
+                  "name": "signal",
+                  "width": 13,
+                  "height": 13,
+                  "icon": "signal",
+                  "library": "lucide",
+                  "fill": "$v2-muted"
+                },
+                {
+                  "type": "icon",
+                  "id": "i13yo",
+                  "name": "wifi",
+                  "width": 13,
+                  "height": 13,
+                  "icon": "wifi",
+                  "library": "lucide",
+                  "fill": "$v2-muted"
+                },
+                {
+                  "type": "icon",
+                  "id": "Ac64M",
+                  "name": "battery-full",
+                  "width": 13,
+                  "height": 13,
+                  "icon": "battery-full",
+                  "library": "lucide",
+                  "fill": "$v2-muted"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "MltD4",
+          "name": "Form page",
+          "width": "fill_container",
+          "height": 826,
+          "layout": "vertical",
+          "gap": 10,
+          "padding": [
+            10,
+            20,
+            21,
+            20
+          ],
+          "justifyContent": "space_between",
+          "children": [
+            {
+              "type": "frame",
+              "id": "hJiU9",
+              "name": "Form fields",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 15,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "iuNOn",
+                  "name": "Screen header",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "TYrRC",
+                      "name": "Back",
+                      "width": 48,
+                      "height": 48,
+                      "fill": "$v2-raised",
+                      "cornerRadius": 12,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "HUxPH",
+                          "name": "arrow-left",
+                          "width": 19,
+                          "height": 19,
+                          "icon": "arrow-left",
+                          "library": "lucide",
+                          "fill": "$v2-ink"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "mNsoj",
+                      "name": "Check-in details",
+                      "fill": "$v2-ink",
+                      "content": "Check-in details",
+                      "fontFamily": "Manrope",
+                      "fontSize": 27,
+                      "fontWeight": "800",
+                      "letterSpacing": -0.7
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "kNcxt",
+                  "name": "Comfort when moving",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "WWif4",
+                      "name": "Comfort when moving",
+                      "fill": "$v2-ink",
+                      "content": "Comfort when moving",
+                      "fontFamily": "Manrope",
+                      "fontSize": 13,
+                      "fontWeight": "750"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "OVcIt",
+                      "name": "Comfort when moving choices",
+                      "width": "fill_container",
+                      "gap": 7,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "nYY5O",
+                          "name": "Okay",
+                          "width": "fill_container",
+                          "height": 48,
+                          "fill": "$v2-raised",
+                          "cornerRadius": 11,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "DjFe4",
+                              "name": "Okay",
+                              "fill": "$v2-ink",
+                              "content": "Okay",
+                              "fontFamily": "Manrope",
+                              "fontSize": 12,
+                              "fontWeight": "800"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "R2RyY",
+                          "name": "Discomfort",
+                          "width": "fill_container",
+                          "height": 48,
+                          "fill": "$v2-lime",
+                          "cornerRadius": 11,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "MWJz6",
+                              "name": "Discomfort",
+                              "fill": "$v2-dark",
+                              "content": "Discomfort",
+                              "fontFamily": "Manrope",
+                              "fontSize": 12,
+                              "fontWeight": "800"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "d1zhF9",
+                  "name": "Kalau gerak terasa kurang nyaman, Gero akan menyarankan Recovery.",
+                  "fill": "$v2-muted",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Kalau gerak terasa kurang nyaman, Gero akan menyarankan Recovery.",
+                  "lineHeight": 1.38,
+                  "fontFamily": "Manrope",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "McS58",
+                  "name": "Note",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "hLVsn",
+                      "name": "Note",
+                      "fill": "$v2-ink",
+                      "content": "Note",
+                      "fontFamily": "Manrope",
+                      "fontSize": 13,
+                      "fontWeight": "750"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "HcCWP",
+                      "name": "Note input",
+                      "width": "fill_container",
+                      "height": 52,
+                      "fill": "$v2-surface",
+                      "cornerRadius": 12,
+                      "stroke": "$v2-line",
+                      "strokeWidth": 1,
+                      "gap": 6,
+                      "padding": [
+                        0,
+                        13
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ap6WS",
+                          "name": "Tambah catatan",
+                          "fill": "$v2-muted",
+                          "content": "Tambah catatan",
+                          "fontFamily": "Manrope",
+                          "fontSize": 14,
+                          "fontWeight": "650"
+                        },
+                        {
+                          "type": "text",
+                          "id": "R4KbFg",
+                          "name": "Optional",
+                          "fill": "$v2-muted",
+                          "content": "Optional",
+                          "fontFamily": "Manrope",
+                          "fontSize": 12,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "l0Bz21",
+              "name": "Form actions",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "K7F8Fx",
+                  "name": "Use these details",
+                  "width": "fill_container",
+                  "height": 48,
+                  "fill": "$v2-lime",
+                  "cornerRadius": 13,
+                  "gap": 6,
+                  "padding": [
+                    0,
+                    12
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "J8Y4k",
+                      "name": "Use these details",
+                      "fill": "$v2-dark",
+                      "content": "Use these details",
+                      "fontFamily": "Manrope",
+                      "fontSize": 13,
+                      "fontWeight": "800"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "OHSRC",
+                  "name": "Back to Check-in",
+                  "width": "fill_container",
+                  "height": 48,
+                  "fill": "$v2-raised",
+                  "cornerRadius": 13,
+                  "gap": 6,
+                  "padding": [
+                    0,
+                    12
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "FuaBh",
+                      "name": "Back to Check-in",
+                      "fill": "$v2-ink",
+                      "content": "Back to Check-in",
+                      "fontFamily": "Manrope",
+                      "fontSize": 13,
+                      "fontWeight": "800"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "STPqS",
+          "name": "Gesture area",
+          "width": "fill_container",
+          "height": 17,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "rectangle",
+              "cornerRadius": 2,
+              "id": "Gof3Q",
+              "name": "Gesture handle",
+              "fill": "$v2-muted",
+              "width": 107,
+              "height": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "NVXON",
+      "x": 1732,
+      "y": 10570,
+      "name": "Check-in · Override mode",
+      "clip": true,
+      "width": 393,
+      "height": 876,
+      "fill": "$v2-base",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "Pna3R",
+          "name": "Android status",
+          "width": "fill_container",
+          "height": 33,
+          "padding": [
+            0,
+            21
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "y5bpb",
+              "name": "09:41",
+              "fill": "$v2-ink",
+              "content": "09:41",
+              "fontFamily": "Manrope",
+              "fontSize": 12,
+              "fontWeight": "750"
+            },
+            {
+              "type": "frame",
+              "id": "QNQV8",
+              "name": "Android indicators",
+              "gap": 5,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "wPiCh",
+                  "name": "signal",
+                  "width": 13,
+                  "height": 13,
+                  "icon": "signal",
+                  "library": "lucide",
+                  "fill": "$v2-muted"
+                },
+                {
+                  "type": "icon",
+                  "id": "Y71qH",
+                  "name": "wifi",
+                  "width": 13,
+                  "height": 13,
+                  "icon": "wifi",
+                  "library": "lucide",
+                  "fill": "$v2-muted"
+                },
+                {
+                  "type": "icon",
+                  "id": "z7AslK",
+                  "name": "battery-full",
+                  "width": 13,
+                  "height": 13,
+                  "icon": "battery-full",
+                  "library": "lucide",
+                  "fill": "$v2-muted"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "kYhfx",
+          "name": "Form page",
+          "width": "fill_container",
+          "height": 826,
+          "layout": "vertical",
+          "gap": 10,
+          "padding": [
+            10,
+            20,
+            21,
+            20
+          ],
+          "justifyContent": "space_between",
+          "children": [
+            {
+              "type": "frame",
+              "id": "tRFOV",
+              "name": "Form fields",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 15,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "CY8b1",
+                  "name": "Screen header",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "q45LAB",
+                      "name": "Back",
+                      "width": 48,
+                      "height": 48,
+                      "fill": "$v2-raised",
+                      "cornerRadius": 12,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "F9pdK",
+                          "name": "arrow-left",
+                          "width": 19,
+                          "height": 19,
+                          "icon": "arrow-left",
+                          "library": "lucide",
+                          "fill": "$v2-ink"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "rggDF",
+                      "name": "Choose a mode",
+                      "fill": "$v2-ink",
+                      "content": "Choose a mode",
+                      "fontFamily": "Manrope",
+                      "fontSize": 27,
+                      "fontWeight": "800",
+                      "letterSpacing": -0.7
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "gMow6",
+                  "name": "Recovery disarankan",
+                  "width": "fill_container",
+                  "fill": "$v2-surface",
+                  "cornerRadius": 13,
+                  "layout": "vertical",
+                  "gap": 5,
+                  "padding": 13,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "wbtXl",
+                      "name": "Recovery disarankan",
+                      "fill": "$v2-ink",
+                      "content": "Recovery disarankan",
+                      "fontFamily": "Manrope",
+                      "fontSize": 13,
+                      "fontWeight": "800"
+                    },
+                    {
+                      "type": "text",
+                      "id": "RwVF1",
+                      "name": "Kamu mencatat rasa kurang nyaman saat bergerak.",
+                      "fill": "$v2-muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Kamu mencatat rasa kurang nyaman saat bergerak.",
+                      "lineHeight": 1.38,
+                      "fontFamily": "Manrope",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "xqBZM",
+                  "name": "Plan for today",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "IrCce",
+                      "name": "Plan for today",
+                      "fill": "$v2-ink",
+                      "content": "Plan for today",
+                      "fontFamily": "Manrope",
+                      "fontSize": 13,
+                      "fontWeight": "750"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Qbxka",
+                      "name": "Plan for today choices",
+                      "width": "fill_container",
+                      "gap": 7,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "jnqME",
+                          "name": "Normal",
+                          "width": "fill_container",
+                          "height": 48,
+                          "fill": "$v2-raised",
+                          "cornerRadius": 11,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Fow3n",
+                              "name": "Normal",
+                              "fill": "$v2-ink",
+                              "content": "Normal",
+                              "fontFamily": "Manrope",
+                              "fontSize": 12,
+                              "fontWeight": "800"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "xZtoZ",
+                          "name": "Busy",
+                          "width": "fill_container",
+                          "height": 48,
+                          "fill": "$v2-lime",
+                          "cornerRadius": 11,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "mYLXM",
+                              "name": "Busy",
+                              "fill": "$v2-dark",
+                              "content": "Busy",
+                              "fontFamily": "Manrope",
+                              "fontSize": 12,
+                              "fontWeight": "800"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "RNVcb",
+                          "name": "Recovery",
+                          "width": "fill_container",
+                          "height": 48,
+                          "fill": "$v2-raised",
+                          "cornerRadius": 11,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "h5XP5u",
+                              "name": "Recovery",
+                              "fill": "$v2-ink",
+                              "content": "Recovery",
+                              "fontFamily": "Manrope",
+                              "fontSize": 12,
+                              "fontWeight": "800"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "TLsHs",
+                  "name": "Busy dipilih",
+                  "width": "fill_container",
+                  "fill": "$v2-surface",
+                  "cornerRadius": 13,
+                  "layout": "vertical",
+                  "gap": 5,
+                  "padding": 13,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "KmhpI",
+                      "name": "Busy dipilih",
+                      "fill": "$v2-ink",
+                      "content": "Busy dipilih",
+                      "fontFamily": "Manrope",
+                      "fontSize": 13,
+                      "fontWeight": "800"
+                    },
+                    {
+                      "type": "text",
+                      "id": "yjrzo",
+                      "name": "Mulai dengan rutinitas perawatan. Kalau gerak terasa kurang nyaman, kamu bisa melewatinya.",
+                      "fill": "$v2-muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Mulai dengan rutinitas perawatan. Kalau gerak terasa kurang nyaman, kamu bisa melewatinya.",
+                      "lineHeight": 1.38,
+                      "fontFamily": "Manrope",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "tvPxw",
+              "name": "Form actions",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "pzQiE",
+                  "name": "Use Busy",
+                  "width": "fill_container",
+                  "height": 48,
+                  "fill": "$v2-lime",
+                  "cornerRadius": 13,
+                  "gap": 6,
+                  "padding": [
+                    0,
+                    12
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "mB1uk",
+                      "name": "Use Busy",
+                      "fill": "$v2-dark",
+                      "content": "Use Busy",
+                      "fontFamily": "Manrope",
+                      "fontSize": 13,
+                      "fontWeight": "800"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "zZH65",
+                  "name": "Use Recovery",
+                  "width": "fill_container",
+                  "height": 48,
+                  "fill": "$v2-raised",
+                  "cornerRadius": 13,
+                  "gap": 6,
+                  "padding": [
+                    0,
+                    12
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "WD2SQ",
+                      "name": "Use Recovery",
+                      "fill": "$v2-ink",
+                      "content": "Use Recovery",
+                      "fontFamily": "Manrope",
+                      "fontSize": 13,
+                      "fontWeight": "800"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "D44x5U",
+          "name": "Gesture area",
+          "width": "fill_container",
+          "height": 17,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "rectangle",
+              "cornerRadius": 2,
+              "id": "k1Rwdj",
+              "name": "Gesture handle",
+              "fill": "$v2-muted",
+              "width": 107,
+              "height": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "U7J5J3",
+      "x": 2165,
+      "y": 10570,
+      "name": "Check-in · Edit from Today",
+      "clip": true,
+      "width": 393,
+      "height": 876,
+      "fill": "$v2-base",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "Wnwj0",
+          "name": "System status",
+          "width": "fill_container",
+          "height": 33,
+          "padding": [
+            0,
+            22
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "OZ3vA",
+              "name": "09:41",
+              "fill": "$v2-ink",
+              "content": "09:41",
+              "fontFamily": "Manrope",
+              "fontSize": 12,
+              "fontWeight": "700"
+            },
+            {
+              "type": "frame",
+              "id": "SgN9w",
+              "name": "Android indicators",
+              "gap": 5,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "cwLvu",
+                  "name": "signal",
+                  "width": 13,
+                  "height": 13,
+                  "icon": "signal",
+                  "library": "lucide",
+                  "fill": "$v2-ink"
+                },
+                {
+                  "type": "icon",
+                  "id": "QLQ3V",
+                  "name": "wifi",
+                  "width": 13,
+                  "height": 13,
+                  "icon": "wifi",
+                  "library": "lucide",
+                  "fill": "$v2-ink"
+                },
+                {
+                  "type": "icon",
+                  "id": "HxwlT",
+                  "name": "battery-full",
+                  "width": 13,
+                  "height": 13,
+                  "icon": "battery-full",
+                  "library": "lucide",
+                  "fill": "$v2-ink"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "gNCe6",
+          "name": "Daily check-in",
+          "width": "fill_container",
+          "height": 826,
+          "layout": "vertical",
+          "gap": 23,
+          "padding": [
+            17,
+            22,
+            20,
+            22
+          ],
+          "justifyContent": "space_between",
+          "children": [
+            {
+              "type": "frame",
+              "id": "bQclQ",
+              "name": "Check-in fields",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 14,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "KR0oW",
+                  "name": "Date and heading",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "h3U30f",
+                      "name": "Back to Today",
+                      "width": 48,
+                      "height": 48,
+                      "fill": "$v2-raised",
+                      "cornerRadius": 12,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "IYJiv",
+                          "name": "arrow-left",
+                          "width": 19,
+                          "height": 19,
+                          "icon": "arrow-left",
+                          "library": "lucide",
+                          "fill": "$v2-ink"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "O0xKha",
+                      "name": "Rabu, 2 Desember",
+                      "fill": "$v2-muted",
+                      "content": "Rabu, 2 Desember",
+                      "fontFamily": "Manrope",
+                      "fontSize": 12,
+                      "fontWeight": "750"
+                    },
+                    {
+                      "type": "text",
+                      "id": "v1pp1",
+                      "name": "Edit check-in",
+                      "fill": "$v2-ink",
+                      "content": "Edit check-in",
+                      "fontFamily": "Manrope",
+                      "fontSize": 42,
+                      "fontWeight": "800",
+                      "letterSpacing": -1.8
+                    },
+                    {
+                      "type": "text",
+                      "id": "v7gvFI",
+                      "name": "Bagaimana kondisimu hari ini?",
+                      "fill": "$v2-muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Bagaimana kondisimu hari ini?",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Manrope",
+                      "fontSize": 16,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "rN9rY",
+                  "name": "Gero companion",
+                  "width": "fill_container",
+                  "height": 66,
+                  "fill": "$v2-surface",
+                  "cornerRadius": 21,
+                  "gap": 8,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "wzZwk",
+                      "name": "Why check in",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "l0DY8",
+                          "name": "Rencana bisa disesuaikan dengan energimu.",
+                          "fill": "$v2-ink",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Rencana bisa disesuaikan dengan energimu.",
+                          "lineHeight": 1.35,
+                          "fontFamily": "Manrope",
+                          "fontSize": 15,
+                          "fontWeight": "750"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "CxoW6",
+                      "name": "Focused gecko preview",
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "gero-gecko-busy.png",
+                        "mode": "contain"
+                      },
+                      "width": 63,
+                      "height": 63
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "a025t",
+                  "name": "Energy",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "WkQsf",
+                      "name": "Energy",
+                      "fill": "$v2-ink",
+                      "content": "Energy",
+                      "fontFamily": "Manrope",
+                      "fontSize": 16,
+                      "fontWeight": "800"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "M9I0U",
+                      "name": "Energy choices",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "oDwMc",
+                          "name": "Good",
+                          "width": "fill_container",
+                          "height": 48,
+                          "fill": "$v2-lime",
+                          "cornerRadius": 12,
+                          "stroke": "$v2-lime",
+                          "strokeWidth": 1,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "mcOjw",
+                              "name": "Good",
+                              "fill": "$v2-dark",
+                              "content": "Good",
+                              "fontFamily": "Manrope",
+                              "fontSize": 13,
+                              "fontWeight": "750"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "oKulV",
+                          "name": "Okay",
+                          "width": "fill_container",
+                          "height": 48,
+                          "fill": "$v2-raised",
+                          "cornerRadius": 12,
+                          "stroke": "$v2-line",
+                          "strokeWidth": 1,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "GphgA",
+                              "name": "Okay",
+                              "fill": "$v2-ink",
+                              "content": "Okay",
+                              "fontFamily": "Manrope",
+                              "fontSize": 13,
+                              "fontWeight": "750"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "mYCp1",
+                          "name": "Low",
+                          "width": "fill_container",
+                          "height": 48,
+                          "fill": "$v2-raised",
+                          "cornerRadius": 12,
+                          "stroke": "$v2-line",
+                          "strokeWidth": 1,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "GRcme",
+                              "name": "Low",
+                              "fill": "$v2-ink",
+                              "content": "Low",
+                              "fontFamily": "Manrope",
+                              "fontSize": 13,
+                              "fontWeight": "750"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "tHeDr",
+                  "name": "Day availability",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 5,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "yAXD3",
+                      "name": "Day availability",
+                      "fill": "$v2-ink",
+                      "content": "Day availability",
+                      "fontFamily": "Manrope",
+                      "fontSize": 16,
+                      "fontWeight": "800"
+                    },
+                    {
+                      "type": "text",
+                      "id": "phs0x",
+                      "name": "Waktu sempit? Pilih Busy.",
+                      "fill": "$v2-muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Waktu sempit? Pilih Busy.",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Manrope",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "EDGDG",
+                      "name": "Schedule choices",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "BOCDr",
+                          "name": "Normal",
+                          "width": "fill_container",
+                          "height": 48,
+                          "fill": "$v2-raised",
+                          "cornerRadius": 12,
+                          "stroke": "$v2-line",
+                          "strokeWidth": 1,
+                          "padding": [
+                            0,
+                            14
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "DP04s",
+                              "name": "Normal",
+                              "fill": "$v2-ink",
+                              "content": "Normal",
+                              "fontFamily": "Manrope",
+                              "fontSize": 13,
+                              "fontWeight": "800"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "B4n6o5",
+                          "name": "Busy",
+                          "width": "fill_container",
+                          "height": 48,
+                          "fill": "$v2-lime",
+                          "cornerRadius": 12,
+                          "stroke": "$v2-lime",
+                          "strokeWidth": 1,
+                          "padding": [
+                            0,
+                            14
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "AOVbn",
+                              "name": "Busy",
+                              "fill": "$v2-dark",
+                              "content": "Busy",
+                              "fontFamily": "Manrope",
+                              "fontSize": 13,
+                              "fontWeight": "800"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "b0uXa",
+                          "name": "Recovery",
+                          "width": "fill_container",
+                          "height": 48,
+                          "fill": "$v2-raised",
+                          "cornerRadius": 12,
+                          "stroke": "$v2-line",
+                          "strokeWidth": 1,
+                          "padding": [
+                            0,
+                            14
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "N7SLC",
+                              "name": "Recovery",
+                              "fill": "$v2-ink",
+                              "content": "Recovery",
+                              "fontFamily": "Manrope",
+                              "fontSize": 13,
+                              "fontWeight": "800"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ZpQJS",
+                  "name": "Sleep duration",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "zd3mE",
+                      "name": "Sleep heading",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "b4jlR",
+                          "name": "Sleep",
+                          "fill": "$v2-ink",
+                          "content": "Sleep",
+                          "fontFamily": "Manrope",
+                          "fontSize": 16,
+                          "fontWeight": "800"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "zWEAO",
+                          "name": "Use times",
+                          "height": 48,
+                          "fill": "$v2-raised",
+                          "cornerRadius": 13,
+                          "gap": 6,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "iDeMS",
+                              "name": "clock-3",
+                              "width": 16,
+                              "height": 16,
+                              "icon": "clock-3",
+                              "library": "lucide",
+                              "fill": "$v2-ink"
+                            },
+                            {
+                              "type": "text",
+                              "id": "kZ7Ym",
+                              "name": "Use times",
+                              "fill": "$v2-ink",
+                              "content": "Use times",
+                              "fontFamily": "Manrope",
+                              "fontSize": 13,
+                              "fontWeight": "800"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "GUZoY",
+                      "name": "Optional sleep duration",
+                      "width": "fill_container",
+                      "height": 54,
+                      "fill": "$v2-surface",
+                      "cornerRadius": 12,
+                      "stroke": "$v2-line",
+                      "strokeWidth": 1,
+                      "padding": [
+                        0,
+                        13
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "VosvM",
+                          "name": "Durasi tidur",
+                          "fill": "$v2-muted",
+                          "content": "Durasi tidur",
+                          "fontFamily": "Manrope",
+                          "fontSize": 14,
+                          "fontWeight": "650"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Ckn6A",
+                          "name": "jam",
+                          "fill": "$v2-muted",
+                          "content": "jam",
+                          "fontFamily": "Manrope",
+                          "fontSize": 13,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "dbEM3",
+                      "name": "Opsional",
+                      "fill": "$v2-muted",
+                      "content": "Opsional",
+                      "fontFamily": "Manrope",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Ebqn0",
+                  "name": "Movement comfort & note",
+                  "height": 48,
+                  "fill": "$v2-raised",
+                  "cornerRadius": 13,
+                  "gap": 6,
+                  "padding": [
+                    0,
+                    12
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "aZoxU",
+                      "name": "chevron-right",
+                      "width": 16,
+                      "height": 16,
+                      "icon": "chevron-right",
+                      "library": "lucide",
+                      "fill": "$v2-ink"
+                    },
+                    {
+                      "type": "text",
+                      "id": "FcT7T",
+                      "name": "Movement comfort & note",
+                      "fill": "$v2-ink",
+                      "content": "Movement comfort & note",
+                      "fontFamily": "Manrope",
+                      "fontSize": 13,
+                      "fontWeight": "800"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "fpDWv",
+              "name": "Check-in actions",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "yUlZ2",
+                  "name": "Continue to Busy plan",
+                  "width": "fill_container",
+                  "height": 50,
+                  "fill": "$v2-lime",
+                  "cornerRadius": 13,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "hbgcg",
+                      "name": "Save check-in",
+                      "fill": "$v2-dark",
+                      "content": "Save check-in",
+                      "fontFamily": "Manrope",
+                      "fontSize": 14,
+                      "fontWeight": "800"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "nHbSC",
+                  "name": "Skip for today",
+                  "width": "fill_container",
+                  "height": 48,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "XhFB4",
+                      "name": "Cancel",
+                      "fill": "$v2-lime",
+                      "content": "Cancel",
+                      "fontFamily": "Manrope",
+                      "fontSize": 14,
+                      "fontWeight": "800"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "P7hxl",
+          "name": "Gesture area",
+          "width": "fill_container",
+          "height": 17,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "rectangle",
+              "cornerRadius": 2,
+              "id": "orJ3u",
+              "name": "Gesture handle",
+              "fill": "$v2-muted",
+              "width": 107,
+              "height": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "JGtNk",
+      "x": 2598,
+      "y": 10570,
+      "name": "Check-in · Recovery for discomfort",
+      "clip": true,
+      "width": 393,
+      "height": 876,
+      "fill": "$v2-base",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "jQ1bF",
+          "name": "Status bar",
+          "width": "fill_container",
+          "height": 33,
+          "padding": [
+            0,
+            22
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "hYNtq",
+              "name": "09:41",
+              "fill": "$v2-ink",
+              "content": "09:41",
+              "fontFamily": "Manrope",
+              "fontSize": 12,
+              "fontWeight": "700"
+            },
+            {
+              "type": "frame",
+              "id": "t9Fwf0",
+              "name": "System status",
+              "gap": 5,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "f17Dn",
+                  "name": "signal",
+                  "width": 13,
+                  "height": 13,
+                  "icon": "signal",
+                  "library": "lucide",
+                  "fill": "$v2-ink"
+                },
+                {
+                  "type": "icon",
+                  "id": "SKAVE",
+                  "name": "wifi",
+                  "width": 13,
+                  "height": 13,
+                  "icon": "wifi",
+                  "library": "lucide",
+                  "fill": "$v2-ink"
+                },
+                {
+                  "type": "icon",
+                  "id": "M4y7KS",
+                  "name": "battery-full",
+                  "width": 13,
+                  "height": 13,
+                  "icon": "battery-full",
+                  "library": "lucide",
+                  "fill": "$v2-ink"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "o3zrSE",
+          "name": "Page content",
+          "width": "fill_container",
+          "height": 826,
+          "layout": "vertical",
+          "gap": 21,
+          "padding": [
+            10,
+            20,
+            20,
+            20
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "GvVrw",
+              "name": "Back and title",
+              "width": "fill_container",
+              "gap": 10,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "H7vNpz",
+                  "name": "Back",
+                  "width": 48,
+                  "height": 48,
+                  "fill": "$v2-raised",
+                  "cornerRadius": 12,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "z7TZDj",
+                      "name": "arrow-left",
+                      "width": 20,
+                      "height": 20,
+                      "icon": "arrow-left",
+                      "library": "lucide",
+                      "fill": "$v2-ink"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "uJjJQ",
+                  "name": "Check-in",
+                  "fill": "$v2-ink",
+                  "content": "Check-in",
+                  "fontFamily": "Manrope",
+                  "fontSize": 27,
+                  "fontWeight": "800",
+                  "letterSpacing": -1.2
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "OUibs",
+              "name": "Sesuaikan rencana hari ini dengan energimu.",
+              "fill": "$v2-muted",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Sesuaikan rencana hari ini dengan energimu.",
+              "lineHeight": 1.37,
+              "fontFamily": "Manrope",
+              "fontSize": 15,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "nNB7o",
+              "name": "Energy options",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "L5IEN",
+                  "name": "Energy",
+                  "fill": "$v2-ink",
+                  "content": "Energy",
+                  "fontFamily": "Manrope",
+                  "fontSize": 16,
+                  "fontWeight": "800"
+                },
+                {
+                  "type": "frame",
+                  "id": "xbIEn",
+                  "name": "Energy choices",
+                  "width": "fill_container",
+                  "gap": 7,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "yoOB4",
+                      "name": "Good",
+                      "width": "fill_container",
+                      "height": 48,
+                      "fill": "$v2-lime",
+                      "cornerRadius": 13,
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        14
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "pNFkn",
+                          "name": "Good",
+                          "fill": "$v2-dark",
+                          "content": "Good",
+                          "fontFamily": "Manrope",
+                          "fontSize": 13,
+                          "fontWeight": "800"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "dAJJP",
+                      "name": "Okay",
+                      "width": "fill_container",
+                      "height": 48,
+                      "fill": "$v2-raised",
+                      "cornerRadius": 13,
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        14
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "jPVGK",
+                          "name": "Okay",
+                          "fill": "$v2-ink",
+                          "content": "Okay",
+                          "fontFamily": "Manrope",
+                          "fontSize": 13,
+                          "fontWeight": "800"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Wqhhe",
+                      "name": "Low",
+                      "width": "fill_container",
+                      "height": 48,
+                      "fill": "$v2-raised",
+                      "cornerRadius": 13,
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        14
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "bqIbh",
+                          "name": "Low",
+                          "fill": "$v2-ink",
+                          "content": "Low",
+                          "fontFamily": "Manrope",
+                          "fontSize": 13,
+                          "fontWeight": "800"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Y7CwU",
+              "name": "Sleep input",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "KFMS8",
+                  "name": "Sleep duration",
+                  "fill": "$v2-ink",
+                  "content": "Sleep duration",
+                  "fontFamily": "Manrope",
+                  "fontSize": 16,
+                  "fontWeight": "800"
+                },
+                {
+                  "type": "frame",
+                  "id": "ze7LT",
+                  "name": "Optional hours field",
+                  "width": "fill_container",
+                  "height": 54,
+                  "fill": "$v2-surface",
+                  "cornerRadius": 13,
+                  "stroke": "$v2-line",
+                  "strokeWidth": 1,
+                  "padding": [
+                    0,
+                    13
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "eYTbj",
+                      "name": "5",
+                      "fill": "$v2-muted",
+                      "content": "Belum diisi",
+                      "fontFamily": "Manrope",
+                      "fontSize": 16,
+                      "fontWeight": "800"
+                    },
+                    {
+                      "type": "text",
+                      "id": "uMcbU",
+                      "name": "hrs · optional",
+                      "fill": "$v2-muted",
+                      "content": "hrs · optional",
+                      "fontFamily": "Manrope",
+                      "fontSize": 12,
+                      "fontWeight": "650"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Vmd8m",
+              "name": "Recommended mode",
+              "width": "fill_container",
+              "fill": "$v2-surface",
+              "cornerRadius": 16,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 15,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "fQqHH",
+                  "name": "Recovery suggested",
+                  "fill": "$v2-ink",
+                  "content": "Recovery suggested",
+                  "fontFamily": "Manrope",
+                  "fontSize": 16,
+                  "fontWeight": "800"
+                },
+                {
+                  "type": "text",
+                  "id": "Xc8rF",
+                  "name": "Energi rendah. Rutinitas wajib dijeda agar hari ini lebih ringan.",
+                  "fill": "$v2-muted",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Kamu mencatat rasa kurang nyaman saat bergerak. Pilih Recovery jika ingin fokus ke perawatan ringan.",
+                  "lineHeight": 1.37,
+                  "fontFamily": "Manrope",
+                  "fontSize": 13,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "nsEfm",
+              "name": "Use Recovery",
+              "width": "fill_container",
+              "height": 48,
+              "fill": "$v2-lime",
+              "cornerRadius": 13,
+              "gap": 8,
+              "padding": [
+                0,
+                14
+              ],
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "GyPPP",
+                  "name": "check",
+                  "width": 16,
+                  "height": 16,
+                  "icon": "check",
+                  "library": "lucide",
+                  "fill": "$v2-dark"
+                },
+                {
+                  "type": "text",
+                  "id": "q839aa",
+                  "name": "Use Recovery",
+                  "fill": "$v2-dark",
+                  "content": "Use Recovery",
+                  "fontFamily": "Manrope",
+                  "fontSize": 13,
+                  "fontWeight": "800"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "kEuOI",
+              "name": "Choose another mode",
+              "width": "fill_container",
+              "height": 48,
+              "fill": "$v2-raised",
+              "cornerRadius": 13,
+              "gap": 8,
+              "padding": [
+                0,
+                14
+              ],
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "AdxAS",
+                  "name": "Choose another mode",
+                  "fill": "$v2-ink",
+                  "content": "Choose another mode",
+                  "fontFamily": "Manrope",
+                  "fontSize": 13,
+                  "fontWeight": "800"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "pssHJ",
+          "name": "Gesture area",
+          "width": "fill_container",
+          "height": 17,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "rectangle",
+              "cornerRadius": 2,
+              "id": "vdF5t",
+              "name": "Gesture handle",
+              "fill": "$v2-muted",
+              "width": 107,
+              "height": 4
             }
           ]
         }
