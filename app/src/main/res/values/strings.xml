@@ -1,4 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Gero</string>
+    <string name="welcome_summary">Rawat diri lewat langkah kecil setiap hari.</string>
+    <string name="start_with_defaults">Start with defaults</string>
+    <string name="import_plan">Import personal plan</string>
+    <string name="import_error">File ini tidak bisa dibaca sebagai preset Gero. Pilih file yang sesuai lalu coba lagi.</string>
+    <string name="data_error">Data Gero belum bisa dibuka. Coba lagi.</string>
+    <string name="save_error">Perubahan belum tersimpan. Coba lagi.</string>
+    <string name="try_again">Try again</string>
+    <string name="back">Back</string>
+    <string name="setup_title">Set up your plan</string>
+    <string name="setup_summary">Atur jadwal dan anggaran awal. Kamu bisa menyesuaikannya nanti.</string>
+    <string name="wake_time">Wake time (24h)</string>
+    <string name="bedtime">Bedtime (24h)</string>
+    <string name="food_budget">Daily food budget (Rp)</string>
+    <string name="setup_reminders">Routine reminders</string>
+    <string name="setup_reminders_hint">Simpan preferensi pengingat untuk pengaturan notifikasi.</string>
+    <string name="invalid_time">Gunakan format 24 jam, misalnya 08:00.</string>
+    <string name="invalid_budget">Masukkan jumlah rupiah yang valid.</string>
+    <string name="start_my_plan">Start my plan</string>
+    <string name="today_title">Today</string>
+    <string name="required_routines">Required routines</string>
+    <string name="routine_progress">%1$d / %2$d</string>
+    <string name="streak_days">%1$d hari</string>
+    <string name="streak_title">This week</string>
+    <string name="next_up">Next up</string>
+    <string name="all_done_title">Beres hari ini!</string>
+    <string name="all_done_summary">Semua rutinitas wajib sudah tercatat.</string>
+    <string name="mark_done">Mark done</string>
+    <string name="routine_done">Done</string>
+    <string name="routine_pending">Pending</string>
+    <string name="guide">Guide</string>
+    <string name="finished_routine">Rutinitas selesai.</string>
+    <string name="undo">Undo</string>
+    <string name="day_streak_earned">Selesai</string>
+    <string name="day_streak_open">Hari berjalan</string>
+    <string name="day_streak_missed">Terlewat</string>
+    <string name="day_streak_not_started">Sebelum mulai</string>
+    <string name="day_streak_protected">Recovery</string>
+    <string name="day_streak_neutral">Hari netral</string>
+    <string name="day_streak_semantics">%1$s, %2$s</string>
+    <string name="oral_am_title">Morning oral care</string>
+    <string name="skin_am_title">Morning skincare</string>
+    <string name="skin_pm_title">Evening skincare</string>
+    <string name="oral_pm_title">Evening oral care</string>
+    <string name="oral_am_guide">Sikat gigi selama dua menit dengan pasta gigi berfluorida.\nBersihkan lidah dengan lembut jika terasa nyaman.</string>
+    <string name="skin_am_guide">Bersihkan wajah dengan lembut.\nPakai pelembap yang cocok.\nPakai sunscreen sesuai petunjuk saat terpapar matahari.</string>
+    <string name="skin_pm_guide">Bersihkan wajah dengan lembut.\nPakai pelembap yang cocok.</string>
+    <string name="oral_pm_guide">Bersihkan sela gigi.\nSikat gigi selama dua menit dengan pasta gigi berfluorida.</string>
 </resources>

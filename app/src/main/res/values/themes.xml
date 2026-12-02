@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Gero" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/gero_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:colorAccent">@color/gero_primary</item>
+    </style>
+    <color name="gero_background">#121B17</color>
+    <color name="gero_primary">#D8F28D</color>
+</resources>
