@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "wake": "08:00",
+  "bedtime": "23:00",
+  "dailyFoodBudget": 30000,
+  "reminders": false
+}
