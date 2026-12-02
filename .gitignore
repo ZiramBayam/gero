@@ -8,6 +8,7 @@
 # Local Android tooling and outputs
 /local.properties
 /.gradle/
+/.kotlin/
 /.idea/
 /build/
 /app/build/
