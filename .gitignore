@@ -1,5 +1,6 @@
 # Private planning and data
 /GERO_SPEC.md
+/design/TODO.md
 /*.local.json
 *.jks
 *.keystore
