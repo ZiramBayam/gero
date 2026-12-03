@@ -223,8 +223,8 @@ internal class DailyAlertDelivery(context: Context, private val clock: Clock = C
 
     suspend fun stopOutdoor() = dao.stopOutdoor()
 
-    suspend fun clear() {
-        for (alert in dao.all()) {
+    suspend fun clear(previous: List<ScheduledAlert> = emptyList()) {
+        for (alert in (previous + dao.all()).distinctBy { it.id }) {
             cancelAlarm(alert)
             notifications.cancel(alert.id, 0)
             dao.delete(alert.id)

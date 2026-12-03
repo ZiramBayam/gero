@@ -143,9 +143,13 @@ internal class GeroViewModel(private val application: Application) : AndroidView
         refreshGeroWidgets(application)
     }
 
-    fun reloadAfterBackup() = updating(R.string.data_error, load = true) {
+    suspend fun alertsBeforeBackupChange(): List<ScheduledAlert> = database.alerts().all()
+
+    fun reloadAfterBackup(previousAlerts: List<ScheduledAlert>) = updating(R.string.data_error, load = true) {
+        stepsRefresh?.cancel()
+        _stepStatus.value = null
         reminderDelivery.clear(_reminders.value)
-        dailyAlerts.clear()
+        dailyAlerts.clear(previousAlerts)
         _undo.value = null
         _reminderLink.value = null
         _dailyAlert.value = null

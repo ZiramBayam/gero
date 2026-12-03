@@ -21,12 +21,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.stringResource
 import com.gero.personal.data.GeroBackupPreview
 import com.gero.personal.data.GeroBackupStore
+import com.gero.personal.data.ScheduledAlert
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
 @Composable
-internal fun GeroBackupScreen(today: LocalDate, store: GeroBackupStore, onChanged: () -> Unit, back: () -> Unit) {
+internal fun GeroBackupScreen(
+    today: LocalDate,
+    store: GeroBackupStore,
+    readAlertsBeforeChange: suspend () -> List<ScheduledAlert>,
+    onChanged: (List<ScheduledAlert>) -> Unit,
+    back: () -> Unit,
+) {
     var photos by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     var reset by remember { mutableStateOf(false) }
@@ -103,9 +110,10 @@ internal fun GeroBackupScreen(today: LocalDate, store: GeroBackupStore, onChange
             confirmButton = {
                 TextButton(enabled = !busy, onClick = {
                     run(R.string.backup_write_error) {
+                        val previousAlerts = readAlertsBeforeChange()
                         store.restore(staged)
                         preview = null
-                        onChanged()
+                        onChanged(previousAlerts)
                     }
                 }) { Text(stringResource(R.string.backup_replace)) }
             },
@@ -124,9 +132,10 @@ internal fun GeroBackupScreen(today: LocalDate, store: GeroBackupStore, onChange
             confirmButton = {
                 TextButton(enabled = !busy, onClick = {
                     run(R.string.backup_write_error) {
+                        val previousAlerts = readAlertsBeforeChange()
                         store.reset()
                         reset = false
-                        onChanged()
+                        onChanged(previousAlerts)
                     }
                 }) { Text(stringResource(R.string.backup_reset)) }
             },

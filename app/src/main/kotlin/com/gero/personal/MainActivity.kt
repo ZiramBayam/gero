@@ -416,10 +416,10 @@ private fun GeroApp(model: GeroViewModel) {
                             TextButton(onClick = { showHealth = false }) { Text(stringResource(R.string.back)) }
                             HealthConnectScreen(current.plan.date, zone, model.healthSteps)
                         } else if (showBackup) {
-                            GeroBackupScreen(current.plan.date, model.backup, onChanged = {
+                            GeroBackupScreen(current.plan.date, model.backup, model::alertsBeforeBackupChange, onChanged = { alerts ->
                                 showBackup = false
                                 tab = GeroTab.TODAY
-                                model.reloadAfterBackup()
+                                model.reloadAfterBackup(alerts)
                             }, back = { showBackup = false })
                         } else if (logs != null) {
                             JourneyLogsScreen(
