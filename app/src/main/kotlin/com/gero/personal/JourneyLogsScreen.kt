@@ -341,7 +341,7 @@ private fun JourneyRecordEditor(
     var distance by rememberSaveable { mutableStateOf(draft.distanceMeters?.toString().orEmpty()) }
     var steps by rememberSaveable { mutableStateOf(draft.steps?.toString().orEmpty()) }
     var weight by rememberSaveable {
-        mutableStateOf(draft.weightGrams?.toBigDecimal(3)?.stripTrailingZeros()?.toPlainString().orEmpty())
+        mutableStateOf(draft.weightGrams?.toBigDecimal()?.movePointLeft(3)?.stripTrailingZeros()?.toPlainString().orEmpty())
     }
     var note by rememberSaveable { mutableStateOf(draft.note) }
     var invalid by rememberSaveable { mutableIntStateOf(0) }

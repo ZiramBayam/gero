@@ -173,7 +173,7 @@ internal class GeroBackupStore(private val database: GeroDatabase, context: Cont
             JsonObject(row + ("fileName" to JsonPrimitive(name)))
         }
         if (archive.photos.isNotEmpty()) {
-            val directory = Os.open(photos.absolutePath, OsConstants.O_RDONLY or OsConstants.O_DIRECTORY, 0)
+            val directory = Os.open(photos.absolutePath, OsConstants.O_RDONLY, 0)
             try {
                 Os.fsync(directory)
             } finally {
