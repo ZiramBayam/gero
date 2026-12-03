@@ -36,6 +36,7 @@ import com.gero.personal.domain.StarterPlan
 import com.gero.personal.domain.readStarterPlan
 import com.gero.personal.domain.coachingMovementGuard
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -106,6 +107,7 @@ internal class GeroViewModel(private val application: Application) : AndroidView
     val widgetOpen = _widgetOpen.asStateFlow()
     private val _stepStatus = MutableStateFlow<HealthStepStatus?>(null)
     val stepStatus = _stepStatus.asStateFlow()
+    private var stepsRefresh: Job? = null
 
     init {
         viewModelScope.launch {
@@ -116,7 +118,9 @@ internal class GeroViewModel(private val application: Application) : AndroidView
     }
 
     fun loadSteps(date: LocalDate, zone: ZoneId) {
-        viewModelScope.launch { _stepStatus.value = healthSteps.status(date, zone, refresh = true) }
+        stepsRefresh?.cancel()
+        _stepStatus.value = null
+        stepsRefresh = viewModelScope.launch { _stepStatus.value = healthSteps.status(date, zone, refresh = true) }
     }
 
     fun refresh() = updating(R.string.data_error, load = true) {
@@ -128,7 +132,10 @@ internal class GeroViewModel(private val application: Application) : AndroidView
         val today = store.loadToday()
         keepGeroReconciled(application, today != null)
         _profile.value = database.dao().settings()
-        if (today != null) loadReminders()
+        if (today != null) {
+            loadReminders()
+            loadSteps(today.date, planZone())
+        }
         val prompt = _screen.value as? GeroScreen.CheckInPrompt
         if (today != null && prompt?.plan?.date == today.date) return@updating
         if (today != null) loadHabits(today)
