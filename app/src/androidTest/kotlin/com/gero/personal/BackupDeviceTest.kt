@@ -4,6 +4,7 @@ import android.content.ContentValues
 import android.content.Context
 import android.content.ContextWrapper
 import android.graphics.Bitmap
+import android.net.Uri
 import android.provider.MediaStore
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -36,20 +37,7 @@ import java.util.UUID
 class BackupDeviceTest {
     @Test
     fun contentBackupRestoresHabitReminderAndPrivatePhoto() = runBlocking {
-        val target = InstrumentationRegistry.getInstrumentation().targetContext
-        val root = Files.createTempDirectory(target.cacheDir.toPath(), "backup-test-").toFile()
-        val context = object : ContextWrapper(target) {
-            override fun getApplicationContext(): Context = this
-            override fun getCacheDir(): File = root
-            override fun getFilesDir(): File = root
-        }
-        val resolver = target.contentResolver
-        val uri = checkNotNull(resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, ContentValues().apply {
-            put(MediaStore.MediaColumns.DISPLAY_NAME, "gero-test-${UUID.randomUUID()}.zip")
-            put(MediaStore.MediaColumns.MIME_TYPE, "application/zip")
-        }))
-        val database = Room.inMemoryDatabaseBuilder(target, GeroDatabase::class.java).build()
-        try {
+        withBackupFixture { context, database, uri ->
             val date = LocalDate.parse("2026-12-02")
             val config = HabitConfig("Stretch", HabitMeasure.MINUTES, 30, "min", HabitCadence.DAILY, date)
             val template = HabitTemplate.of("stretch", date, config)
@@ -57,7 +45,7 @@ class BackupDeviceTest {
             val reminder = OneTimeReminder("reminder", "Call mechanic", "", date.toString(), 600, true, false)
             val preferences = ReminderPreferences(quietStart = 1320, snoozeMinutes = 30)
             val photo = JourneyPhotoEntity("photo", date.toString(), "GENERAL", "", "${UUID.randomUUID()}.jpg", 1, 1)
-            val photoDir = File(root, "journey-photos").also { check(it.mkdir()) }
+            val photoDir = File(context.filesDir, "journey-photos").also { check(it.mkdir()) }
             val file = File(photoDir, photo.fileName)
             val bitmap = Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888)
             try {
@@ -89,9 +77,45 @@ class BackupDeviceTest {
             assertEquals(photo, restoredPhoto.copy(fileName = photo.fileName))
             assertArrayEquals(photoBytes, File(photoDir, restoredPhoto.fileName).readBytes())
 
-            checkNotNull(resolver.openOutputStream(uri, "wt")).use { it.write(byteArrayOf(0, 1, 2)) }
+            checkNotNull(context.contentResolver.openOutputStream(uri, "wt")).use { it.write(byteArrayOf(0, 1, 2)) }
             assertTrue(runCatching { backup.preview(uri) }.isFailure)
             assertEquals(session, database.habits().session(session.id))
+        }
+    }
+
+    @Test
+    fun restoresFixedBackupFromSchemaTwo() = runBlocking {
+        withBackupFixture { context, database, uri ->
+            val assets = InstrumentationRegistry.getInstrumentation().context.assets
+            assets.open("synthetic-backup-v2.zip").use { input ->
+                checkNotNull(context.contentResolver.openOutputStream(uri, "wt")).use { input.copyTo(it) }
+            }
+            val backup = GeroBackupStore(database, context)
+            backup.restore(backup.preview(uri))
+
+            assertEquals(42_000L, checkNotNull(database.dao().settings()).dailyFoodBudget)
+            val routine = database.dao().routines("2000-01-01").single()
+            assertEquals("oral_am", routine.routineKey)
+            assertEquals("DONE", routine.status)
+        }
+    }
+
+    private suspend fun withBackupFixture(test: suspend (Context, GeroDatabase, Uri) -> Unit) {
+        val target = InstrumentationRegistry.getInstrumentation().targetContext
+        val root = Files.createTempDirectory(target.cacheDir.toPath(), "backup-test-").toFile()
+        val context = object : ContextWrapper(target) {
+            override fun getApplicationContext(): Context = this
+            override fun getCacheDir(): File = root
+            override fun getFilesDir(): File = root
+        }
+        val resolver = target.contentResolver
+        val uri = checkNotNull(resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, ContentValues().apply {
+            put(MediaStore.MediaColumns.DISPLAY_NAME, "gero-test-${UUID.randomUUID()}.zip")
+            put(MediaStore.MediaColumns.MIME_TYPE, "application/zip")
+        }))
+        val database = Room.inMemoryDatabaseBuilder(target, GeroDatabase::class.java).build()
+        try {
+            test(context, database, uri)
         } finally {
             database.close()
             resolver.delete(uri, null, null)
