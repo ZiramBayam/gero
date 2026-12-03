@@ -77,8 +77,8 @@ internal fun CheckInScreen(initial: CheckIn?, fromToday: Boolean, onDismiss: () 
     if (useDuration) {
         SleepField(minutes, { minutes = it }, R.string.check_in_minutes, submitted && invalidSleep, KeyboardType.Number)
     } else {
-        SleepField(start, { start = it }, R.string.check_in_sleep_start, submitted && invalidSleep)
-        SleepField(end, { end = it }, R.string.check_in_sleep_end, submitted && invalidSleep)
+        ClockField(start, { start = it }, R.string.check_in_sleep_start, submitted && start.isNotBlank() && startMinute == null)
+        ClockField(end, { end = it }, R.string.check_in_sleep_end, submitted && end.isNotBlank() && endMinute == null)
     }
     if (submitted && invalidSleep) Text(stringResource(R.string.check_in_invalid_sleep), color = MaterialTheme.colorScheme.error)
 

@@ -26,14 +26,17 @@ internal data class StarterProduct(val id: String, val name: String, val role: S
 internal data class StarterRoutine(val id: String, val title: String, val guide: String, val required: Boolean)
 
 private val clockPattern = Regex("[0-9]{2}:[0-9]{2}")
+private val timeInputPattern = Regex("([0-9]{1,2})(?::([0-9]{2}))?")
 
 internal fun clockMinutes(input: String): Int? {
-    val time = input.trim()
-    if (!clockPattern.matches(time)) return null
-    val hour = time.substring(0, 2).toInt()
-    val minute = time.substring(3).toInt()
+    val match = timeInputPattern.matchEntire(input.trim()) ?: return null
+    val hour = match.groupValues[1].toInt()
+    val minute = match.groups[2]?.value?.toInt() ?: 0
     return (hour * 60 + minute).takeIf { hour in 0..23 && minute in 0..59 }
 }
+
+private fun presetClockMinutes(input: String): Int? =
+    input.takeIf { clockPattern.matches(it.trim()) }?.let(::clockMinutes)
 
 internal fun readStarterPlan(json: String): StarterPlan {
     val root = Json.parseToJsonElement(json) as? JsonObject
@@ -44,9 +47,9 @@ internal fun readStarterPlan(json: String): StarterPlan {
     val defaults = StarterPlan()
     return StarterPlan(
         wakeMinutes = root.value("wake", isString = true)
-            ?.let { requireNotNull(clockMinutes(it.content)) } ?: defaults.wakeMinutes,
+            ?.let { requireNotNull(presetClockMinutes(it.content)) } ?: defaults.wakeMinutes,
         bedtimeMinutes = root.value("bedtime", isString = true)
-            ?.let { requireNotNull(clockMinutes(it.content)) } ?: defaults.bedtimeMinutes,
+            ?.let { requireNotNull(presetClockMinutes(it.content)) } ?: defaults.bedtimeMinutes,
         dailyFoodBudget = root.value("dailyFoodBudget", isString = false)
             ?.let { requireNotNull(it.longOrNull?.takeIf { budget -> budget in 0..StarterPlan.MAX_BUDGET }) }
             ?: defaults.dailyFoodBudget,

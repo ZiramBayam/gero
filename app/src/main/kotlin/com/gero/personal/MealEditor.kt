@@ -134,7 +134,7 @@ internal fun MealEditor(
         Text(stringResource(R.string.nutrition_date_format, date, time))
         if (expandTime) {
             NutritionField(date, { date = it }, R.string.nutrition_date)
-            NutritionField(time, { time = it }, R.string.nutrition_time)
+            ClockField(time, { time = it }, R.string.nutrition_time)
         }
     }
     NutritionField(note, { note = it }, R.string.nutrition_note, singleLine = false)

@@ -139,7 +139,7 @@ private fun ReminderEditor(
     OutlinedTextField(title, { if (it.length <= 100) title = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.reminder_name)) })
     OutlinedTextField(note, { if (it.length <= 500) note = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.check_in_note)) })
     OutlinedTextField(date, { date = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.habit_record_date)) })
-    OutlinedTextField(time, { time = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.reminder_time)) })
+    ClockField(time, { time = it }, R.string.reminder_time)
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Switch(notify, { notify = it })
         Text(stringResource(R.string.reminder_notify))

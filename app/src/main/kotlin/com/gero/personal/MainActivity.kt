@@ -608,8 +608,8 @@ private fun Setup(plan: StarterPlan, back: () -> Unit, save: (StarterPlan) -> Un
     TextButton(onClick = back) { Text(stringResource(R.string.back)) }
     Text(stringResource(R.string.setup_title), style = MaterialTheme.typography.headlineMedium)
     Text(stringResource(R.string.setup_summary), color = MaterialTheme.colorScheme.onSurfaceVariant)
-    SetupField(wake, { wake = it }, R.string.wake_time, submitted && wakeMinutes == null, R.string.invalid_time)
-    SetupField(bed, { bed = it }, R.string.bedtime, submitted && bedMinutes == null, R.string.invalid_time)
+    ClockField(wake, { wake = it }, R.string.wake_time, submitted && wakeMinutes == null)
+    ClockField(bed, { bed = it }, R.string.bedtime, submitted && bedMinutes == null)
     SetupField(food, { food = it }, R.string.food_budget, submitted && budget == null, R.string.invalid_budget, KeyboardType.Number)
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         Column(Modifier.weight(1f)) {

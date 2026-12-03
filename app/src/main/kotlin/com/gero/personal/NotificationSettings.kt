@@ -85,8 +85,8 @@ internal fun NotificationSettings(
     Text(stringResource(R.string.notification_manufacturer_hint), style = MaterialTheme.typography.bodySmall)
     ReminderSettingToggle(R.string.notification_quiet_hours, quiet) { quiet = it }
     if (quiet) {
-        OutlinedTextField(start, { start = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.notification_quiet_start)) })
-        OutlinedTextField(end, { end = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.notification_quiet_end)) })
+        ClockField(start, { start = it }, R.string.notification_quiet_start)
+        ClockField(end, { end = it }, R.string.notification_quiet_end)
     }
     Text(stringResource(R.string.notification_snooze_duration), style = MaterialTheme.typography.titleMedium)
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -107,15 +107,15 @@ internal fun NotificationSettings(
     Text(stringResource(R.string.notification_categories), style = MaterialTheme.typography.titleMedium)
     ReminderSettingToggle(R.string.notification_meal, meal) { meal = it }
     ReminderSettingToggle(R.string.notification_movement_channel, movement) { movement = it }
-    if (movement) OutlinedTextField(movementTime, { movementTime = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.reminder_time)) })
+    if (movement) ClockField(movementTime, { movementTime = it }, R.string.reminder_time)
     ReminderSettingToggle(R.string.notification_streak, streak) { streak = it }
     ReminderSettingToggle(R.string.notification_maintenance_channel, upkeep) { upkeep = it }
     ReminderSettingToggle(R.string.notification_review_channel, review) { review = it }
     ReminderSettingToggle(R.string.notification_stock_channel, stock) { stock = it }
     ReminderSettingToggle(R.string.notification_breaks, breaks) { breaks = it }
     if (breaks) {
-        OutlinedTextField(focusStart, { focusStart = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.notification_focus_start)) })
-        OutlinedTextField(focusEnd, { focusEnd = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.notification_focus_end)) })
+        ClockField(focusStart, { focusStart = it }, R.string.notification_focus_start)
+        ClockField(focusEnd, { focusEnd = it }, R.string.notification_focus_end)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for (minutes in listOf(60, 75, 90)) {
                 FilterChip(interval == minutes, { interval = minutes }, { Text(stringResource(R.string.notification_every_minutes, minutes)) })

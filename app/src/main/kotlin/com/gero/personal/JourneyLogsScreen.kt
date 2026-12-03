@@ -379,8 +379,8 @@ private fun JourneyRecordEditor(
                 listOf(false, true), { stringResource(if (it) R.string.journey_logs_sleep_times else R.string.journey_logs_sleep_duration) },
             ) { byClock = it }
             if (byClock) {
-                JourneyField(first, { first = it.take(5) }, R.string.journey_logs_sleep_start)
-                JourneyField(last, { last = it.take(5) }, R.string.journey_logs_sleep_end)
+                ClockField(first, { first = it }, R.string.journey_logs_sleep_start)
+                ClockField(last, { last = it }, R.string.journey_logs_sleep_end)
                 measured?.let { Text(stringResource(R.string.journey_logs_minutes, it.minutes)) }
             } else JourneyField(length, { length = it.take(4) }, R.string.journey_logs_duration, KeyboardType.Number)
             Text(stringResource(R.string.journey_logs_sleep_note))
@@ -394,7 +394,7 @@ private fun JourneyRecordEditor(
         date, { date = it.take(10) },
         if (draft.kind == JourneyLogKind.SLEEP) R.string.journey_logs_wake_date else R.string.journey_logs_day,
     )
-    if (draft.kind != JourneyLogKind.SLEEP) JourneyField(time, { time = it.take(5) }, R.string.journey_logs_clock)
+    if (draft.kind != JourneyLogKind.SLEEP) ClockField(time, { time = it }, R.string.journey_logs_clock)
     JourneyField(note, { note = it.take(500) }, R.string.journey_logs_note, singleLine = false)
     if (invalid != 0) Text(stringResource(invalid), color = MaterialTheme.colorScheme.error)
     Button(onClick = {

@@ -249,9 +249,9 @@ internal fun HabitEditor(date: LocalDate, initial: HabitConfig?, onBack: () -> U
     if (scheduled) HabitCheck(stringResource(R.string.habit_track_streak), track) { track = it }
     HabitCheck(stringResource(R.string.habit_show_busy), busy) { busy = it }
     HabitCheck(stringResource(R.string.habit_show_recovery), recovery) { recovery = it }
-    HabitField(windowStart, { windowStart = it }, R.string.habit_window_start)
-    HabitField(windowEnd, { windowEnd = it }, R.string.habit_window_end)
-    HabitField(reminder, { reminder = it }, R.string.habit_remind)
+    ClockField(windowStart, { windowStart = it }, R.string.habit_window_start)
+    ClockField(windowEnd, { windowEnd = it }, R.string.habit_window_end)
+    ClockField(reminder, { reminder = it }, R.string.habit_remind)
     if (adjustable) {
         HabitField(increment, { increment = it }, R.string.habit_increment, KeyboardType.Number)
         HabitField(cap, { cap = it }, R.string.habit_cap, KeyboardType.Number)

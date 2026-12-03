@@ -38,8 +38,8 @@ internal fun ProfileSettings(profile: PlanSettings, save: (PlanSettings) -> Unit
     val zoneId = runCatching { ZoneId.of(zone.trim()).id }.getOrNull()
 
     Text(stringResource(R.string.profile_title), style = MaterialTheme.typography.headlineMedium)
-    ProfileField(wake, { wake = it }, R.string.wake_time, attempted && wakeMinute == null)
-    ProfileField(bed, { bed = it }, R.string.bedtime, attempted && bedMinute == null)
+    ClockField(wake, { wake = it }, R.string.wake_time, attempted && wakeMinute == null)
+    ClockField(bed, { bed = it }, R.string.bedtime, attempted && bedMinute == null)
     ProfileField(budget, { budget = it }, R.string.food_budget, attempted && foodBudget == null, KeyboardType.Number)
     ProfileField(zone, { zone = it }, R.string.profile_time_zone, attempted && zoneId == null)
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

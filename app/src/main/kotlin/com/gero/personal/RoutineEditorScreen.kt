@@ -110,9 +110,9 @@ internal fun RoutineTemplateScreen(
                 weekdays = weekdays xor bit
             }
         }
-        OutlinedTextField(
-            time, { time = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.habit_remind)) },
-            isError = time.isNotBlank() && minutes == null,
+        ClockField(
+            time, { time = it }, R.string.habit_remind,
+            invalid = time.isNotBlank() && minutes == null,
         )
         Button(
             enabled = title.isNotBlank() && weekdays != 0 && (time.isBlank() || minutes != null),
@@ -187,9 +187,9 @@ internal fun RoutineRescheduleDialog(task: RoutineInstance, cancel: () -> Unit, 
         onDismissRequest = cancel,
         title = { Text(stringResource(R.string.reminder_reschedule)) },
         text = {
-            OutlinedTextField(
-                time, { time = it }, label = { Text(stringResource(R.string.reminder_time)) },
-                isError = time.isNotBlank() && minute == null,
+            ClockField(
+                time, { time = it }, R.string.reminder_time,
+                invalid = time.isNotBlank() && minute == null,
             )
         },
         confirmButton = {

@@ -52,4 +52,4 @@ internal fun journeyWeeklyStats(
     }.toList()
 }
 
-internal fun journeyInputTime(input: String): LocalTime? = runCatching { LocalTime.parse(input.trim()) }.getOrNull()
+internal fun journeyInputTime(input: String): LocalTime? = clockMinutes(input)?.let { LocalTime.of(it / 60, it % 60) }
