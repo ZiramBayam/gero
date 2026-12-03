@@ -1,0 +1,74 @@
+[
+  {
+    "id": "face", "title": "Perawatan wajah", "tags": ["skincare", "jerawat", "sunscreen", "pagi", "malam"],
+    "version": 1, "reviewed": "2026-12-03",
+    "purpose": "Jaga kulit tetap nyaman dan lindungi dari paparan matahari.",
+    "steps": ["Bersihkan wajah dengan lembut. Gunakan pelembap bila cocok dengan kulit.", "Saat berada di luar, gunakan tabir surya sesuai kemasan. Oles ulang sekitar dua jam sekali dan setelah berenang atau berkeringat. Cari teduh dan gunakan pakaian pelindung."],
+    "avoid": "Hindari scrub kasar dan memencet jerawat. Hentikan penggunaan produk yang membuat kulit tidak nyaman.",
+    "warning": "Jika jerawat sering kambuh, terasa nyeri, atau meninggalkan bekas, pertimbangkan pemeriksaan untuk memilih penanganan yang sesuai.",
+    "sources": ["https://www.aad.org/public/diseases/acne/skin-care/habits-stop", "https://www.aad.org/public/diseases/acne/skin-care/moisturizer", "https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/practice-safe-sun"]
+  },
+  {
+    "id": "hair", "title": "Rambut halus bergelombang", "tags": ["rambut", "keriting", "kulit kepala", "sisir"],
+    "version": 1, "reviewed": "2026-12-03",
+    "purpose": "Rawat tekstur alami rambut dengan sedikit tarikan.",
+    "steps": ["Keramas sesuai kebutuhan kulit kepala. Jika rambut mudah terasa lepek, coba sedikit kondisioner di ujung rambut saja.", "Urai kusut dengan jari atau sisir bergigi lebar. Biarkan rambut mengering sendiri bila memungkinkan. Coba kuncir atau kepang yang longgar bila ingin menata rambut."],
+    "avoid": "Hindari menggosok kuat dengan handuk, alat panas berlebihan, dan ikatan yang menarik kulit kepala.",
+    "warning": "Periksakan rambut rontok yang menetap atau masalah kulit kepala yang berulang.",
+    "sources": ["https://www.aad.org/public/everyday-care/hair-scalp-care/hair/healthy-hair-tips", "https://www.aad.org/public/everyday-care/hair-scalp-care/hair/curly-hair-care", "https://www.aad.org/public/diseases/hair-loss/treatment/tips"]
+  },
+  {
+    "id": "body", "title": "Kulit tubuh dan lipatan", "tags": ["mandi", "kulit kering", "lipatan"],
+    "version": 1, "reviewed": "2026-12-03",
+    "purpose": "Kurangi gesekan dan jaga lipatan kulit tetap nyaman.",
+    "steps": ["Cuci dengan lembut, lalu tepuk lipatan dengan handuk bersih hingga kering. Kenakan pakaian bersih yang longgar dan menyerap keringat.", "Gunakan pelembap yang cocok pada bagian kulit yang kering."],
+    "avoid": "Hindari gosokan keras, pemutih kulit, dan pemakaian bahan aktif wajah pada area sensitif seperti selangkangan.",
+    "warning": "Periksa ke tenaga kesehatan jika ruam menetap, kembali, meluas, atau terasa sakit. Cari bantuan segera jika disertai demam dan kulit membengkak atau terasa panas.",
+    "sources": ["https://www.ruh.nhs.uk/patients/patient_information/BRU030_Intertrigo.pdf", "https://www.wmic.wales.nhs.uk/wp-content/uploads/2023/07/CAS-PIL-Ringworm-and-Intertrigo-v3-20.07.23.pdf"]
+  },
+  {
+    "id": "oral", "title": "Kesehatan gigi dan mulut", "tags": ["oral care", "gigi", "lidah", "napas"],
+    "version": 1, "reviewed": "2026-12-03",
+    "purpose": "Bersihkan gigi, sela gigi dan lidah secara teratur.",
+    "steps": ["Sikat gigi dua kali sehari selama dua menit dengan pasta gigi berfluorida.", "Bersihkan sela gigi setiap hari. Bersihkan lidah dengan lembut bila nyaman."],
+    "avoid": "Hindari menyikat atau mengikis sampai gusi atau lidah berdarah.",
+    "warning": "Jika bau napas tetap ada selama beberapa minggu, atau gusi sering nyeri, berdarah, atau bengkak, buat janji dengan dokter gigi untuk pemeriksaan.",
+    "sources": ["https://www.ada.org/resources/ada-library/oral-health-topics/home-care", "https://www.nhs.uk/symptoms/bad-breath/"]
+  },
+  {
+    "id": "nutrition", "title": "Makan seimbang dan terjangkau", "tags": ["gizi", "portion", "anggaran", "makan"],
+    "version": 1, "reviewed": "2026-12-03",
+    "purpose": "Pilih pola makan yang mudah diulangi dengan makanan yang tersedia.",
+    "steps": ["Gunakan Isi Piringku sebagai panduan. Padukan makanan pokok, lauk, sayur, dan buah sesuai anggaran. Lauk seperti tempe, tahu, atau telur bisa jadi pilihan.", "Sesuaikan porsi dengan rasa lapar, aktivitas, dan kebutuhan. Usahakan waktu makan yang teratur."],
+    "avoid": "Hindari pembatasan makan yang ekstrem. Perkiraan gizi bisa berubah menurut porsi dan cara masak.",
+    "warning": "Jika sulit makan cukup atau berat badan berubah tanpa direncanakan, diskusikan dengan tenaga kesehatan.",
+    "sources": ["https://ayosehat.kemkes.go.id/isi-piringku-kebutuhan-gizi-harian-seimbang", "https://www.niddk.nih.gov/health-information/weight-management/adult-overweight-obesity/treatment/"]
+  },
+  {
+    "id": "activity", "title": "Jalan kaki dan pemulihan", "tags": ["jalan", "gerak", "olahraga", "recovery"],
+    "version": 1, "reviewed": "2026-12-03",
+    "purpose": "Temukan durasi dan intensitas gerak yang nyaman.",
+    "steps": ["Mulai dengan jalan singkat pada kecepatan nyaman. Kamu bisa memilih rute pendek atau berjalan di dalam ruangan.", "Tambah durasi perlahan jika nyaman. Kurangi durasi atau istirahat bila perlu pulih."],
+    "avoid": "Hindari memaksakan target ketika muncul rasa sakit atau kamu sedang tidak sehat.",
+    "warning": "Hentikan aktivitas dan segera cari bantuan medis jika muncul nyeri dada, pingsan, atau sesak napas berat.",
+    "sources": ["https://www.niddk.nih.gov/health-information/weight-management/tips-get-active/tips-starting-physical-activity", "https://www.niddk.nih.gov/health-information/weight-management/staying-active-at-any-size", "https://medlineplus.gov/ency/article/001927.htm"]
+  },
+  {
+    "id": "sleep", "title": "Jadwal tidur", "tags": ["istirahat", "bangun", "sleep"],
+    "version": 1, "reviewed": "2026-12-03",
+    "purpose": "Sediakan waktu tidur yang cukup untuk kebutuhanmu.",
+    "steps": ["Bila memungkinkan, pertahankan waktu bangun yang konsisten. Geser jadwal sedikit demi sedikit jika ingin mengubahnya.", "Kurangi gangguan menjelang tidur. Banyak orang dewasa membutuhkan setidaknya tujuh jam tidur."],
+    "avoid": "Hindari memotong waktu tidur demi memaksakan olahraga pagi.",
+    "warning": "Bicarakan dengan tenaga kesehatan jika sulit tidur terus-menerus atau tetap sangat mengantuk meski tidur cukup.",
+    "sources": ["https://www.cdc.gov/sleep/about/"]
+  },
+  {
+    "id": "health", "title": "Menyiapkan konsultasi kesehatan", "tags": ["dokter", "puskesmas", "pemeriksaan", "konsultasi"],
+    "version": 1, "reviewed": "2026-12-03",
+    "purpose": "Tentukan kapan merencanakan pemeriksaan dan kapan mencari bantuan segera.",
+    "steps": ["Untuk perawatan rutin, catat pertanyaan tentang kesehatan umum, tekanan darah atau pemeriksaan yang sesuai.", "Untuk keluhan yang menetap tanpa tanda darurat, buat janji dan catat kapan keluhan muncul, apa yang berubah, serta pertanyaanmu."],
+    "avoid": "Gunakan catatan aplikasi untuk membantu percakapan dengan tenaga kesehatan. Diagnosis dan pengobatan memerlukan penilaian tenaga kesehatan.",
+    "warning": "Segera hubungi layanan darurat atau cari pertolongan medis untuk nyeri dada, kehilangan kesadaran, atau sesak napas berat.",
+    "sources": ["https://medlineplus.gov/ency/article/001927.htm", "https://www.niddk.nih.gov/health-information/weight-management/adult-overweight-obesity/treatment/"]
+  }
+]
