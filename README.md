@@ -28,6 +28,8 @@ Gunakan JDK 17, Android SDK Platform 37.0, Android Build Tools 37.0.0, dan Gradl
 
 Pasang build debug ke perangkat uji dengan `adb install -r app/build/outputs/apk/debug/app-debug.apk`. Tes instrumentasi memerlukan emulator atau perangkat yang terhubung.
 
+Verifikasi lokal mencakup 62 tes unit dan 7 tes instrumentasi di emulator Android API 35. Tes Android mencakup check-in, impor ulang preset, migrasi Room, serta ekspor dan pemulihan backup dengan foto, habit, dan pengingat. Alur utama diuji offline. Upgrade APK bertanda tangan dari kode versi 1 ke 2 mempertahankan progres rutinitas setelah proses aplikasi dimulai ulang. Pemeriksaan pengiriman pengingat saat Redmi tidur, memakai penghemat baterai, dan setelah force-stop perlu dijalankan di Redmi Android 13.
+
 Untuk membuat APK rilis, tetapkan `ANDROID_HOME`, `GERO_KEYSTORE`, `GERO_KEY_ALIAS`, `GERO_STORE_PASSWORD`, dan `GERO_KEY_PASSWORD`. Jalankan skrip di bawah. Simpan keystore dan cadangannya di luar repo agar pembaruan berikutnya bisa memakai tanda tangan yang sama.
 
 ```bash
