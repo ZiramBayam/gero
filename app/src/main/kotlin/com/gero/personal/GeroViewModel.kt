@@ -179,6 +179,10 @@ internal class GeroViewModel(private val application: Application) : AndroidView
         _problem.value = null
     }
 
+    fun filePickerUnavailable() {
+        _problem.value = R.string.file_picker_unavailable
+    }
+
     fun importPlan(uri: Uri) = updating(R.string.import_error) {
         val starting = _screen.value == GeroScreen.Welcome
         val plan = withContext(Dispatchers.IO) {

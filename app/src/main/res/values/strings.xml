@@ -6,6 +6,7 @@
     <string name="import_plan">Import personal plan</string>
     <string name="import_saved">Produk dan rutinitas dari preset sudah disimpan. Catatan yang ada tetap tersimpan.</string>
     <string name="import_error">File ini tidak bisa dibaca sebagai preset Gero. Pilih file yang sesuai lalu coba lagi.</string>
+    <string name="file_picker_unavailable">Pemilih file Android tidak tersedia di perangkat ini.</string>
     <string name="data_error">Data Gero belum bisa dibuka. Coba lagi.</string>
     <string name="save_error">Perubahan belum tersimpan. Coba lagi.</string>
     <string name="try_again">Try again</string>

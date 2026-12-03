@@ -538,6 +538,7 @@ private fun JourneyPhotoEditor(
 
     val choose = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null && uri.toString() != uriText) {
+            if (invalid == R.string.file_picker_unavailable) invalid = 0
             release()
             runCatching { resolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
             uriText = uri.toString()
@@ -549,7 +550,9 @@ private fun JourneyPhotoEditor(
         style = MaterialTheme.typography.displaySmall)
     Text(stringResource(R.string.journey_logs_photo_privacy))
     if (photo == null) {
-        OutlinedButton(onClick = { choose.launch(arrayOf("image/*")) }, enabled = !saving) {
+        OutlinedButton(onClick = {
+            choose.launchFilePicker(arrayOf("image/*")) { invalid = R.string.file_picker_unavailable }
+        }, enabled = !saving) {
             Text(stringResource(if (uriText == null) R.string.journey_logs_photo_choose else R.string.journey_logs_photo_selected))
         }
     } else JourneyPhotoPreview(store, photo)

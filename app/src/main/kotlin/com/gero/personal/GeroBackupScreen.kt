@@ -83,10 +83,16 @@ internal fun GeroBackupScreen(
         Switch(photos, { photos = it }, enabled = !busy)
         Text(stringResource(R.string.backup_include_photos))
     }
-    Button(onClick = { output.launch("gero-backup-$today.zip") }, enabled = !busy) {
+    Button(onClick = {
+        output.launchFilePicker("gero-backup-$today.zip") { message = R.string.file_picker_unavailable }
+    }, enabled = !busy) {
         Text(stringResource(R.string.backup_export))
     }
-    TextButton(onClick = { input.launch(arrayOf("application/zip", "application/octet-stream")) }, enabled = !busy) {
+    TextButton(onClick = {
+        input.launchFilePicker(arrayOf("application/zip", "application/octet-stream")) {
+            message = R.string.file_picker_unavailable
+        }
+    }, enabled = !busy) {
         Text(stringResource(R.string.backup_import))
     }
     TextButton(onClick = { reset = true }, enabled = !busy) { Text(stringResource(R.string.backup_reset)) }

@@ -214,6 +214,7 @@ private fun GeroApp(model: GeroViewModel) {
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         uri?.let(model::importPlan)
     }
+    fun importPreset(types: Array<String>) = picker.launchFilePicker(types, model::filePickerUnavailable)
     val permissionRequest = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
         model.refreshReminderMetadata()
     }
@@ -374,7 +375,7 @@ private fun GeroApp(model: GeroViewModel) {
                     }
                     GeroScreen.Welcome -> Welcome(
                         onStart = model::setupDefaults,
-                        onImport = { picker.launch(arrayOf("*/*")) },
+                        onImport = { importPreset(arrayOf("*/*")) },
                     )
                     is GeroScreen.Setup -> Setup(current.defaults, model::returnToWelcome) { plan ->
                         model.start(plan)
@@ -547,7 +548,7 @@ private fun GeroApp(model: GeroViewModel) {
                                         )
                                         TextButton(onClick = { showBackup = true }) { Text(stringResource(R.string.backup_title)) }
                                         TextButton(onClick = { showHealth = true }) { Text(stringResource(R.string.health_title)) }
-                                        TextButton(onClick = { picker.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }) {
+                                        TextButton(onClick = { importPreset(arrayOf("application/json", "text/plain", "application/octet-stream")) }) {
                                             Text(stringResource(R.string.import_plan))
                                         }
                                     }
