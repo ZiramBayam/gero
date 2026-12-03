@@ -10,6 +10,7 @@ import android.content.Intent
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.ExperimentalGlanceApi
@@ -74,14 +75,17 @@ private val widgetCompactDateFormat = DateTimeFormatter.ofPattern("EEE, d MMM", 
 private data class WidgetUpdate(val revision: Long = 0, val staleId: GlanceId? = null)
 private val widgetUpdates = MutableStateFlow(WidgetUpdate())
 
-private data class WidgetContent(val plan: TodayPlan?, val message: Int)
+private data class WidgetContent(val plan: TodayPlan?, val message: Int, val largeFont: Boolean)
 
-private suspend fun loadWidgetContent(context: Context): WidgetContent = try {
-    WidgetContent(geroDailyStore(context).loadToday(), R.string.gero_widget_no_plan)
-} catch (e: CancellationException) {
-    throw e
-} catch (_: Exception) {
-    WidgetContent(null, R.string.gero_widget_unavailable)
+private suspend fun loadWidgetContent(context: Context): WidgetContent {
+    val largeFont = context.resources.configuration.fontScale >= 1.4f
+    return try {
+        WidgetContent(geroDailyStore(context).loadToday(), R.string.gero_widget_no_plan, largeFont)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        WidgetContent(null, R.string.gero_widget_unavailable, largeFont)
+    }
 }
 
 private fun TodayPlan.widgetProgress(): GeroWidgetProgress = projectGeroWidget(
@@ -174,7 +178,7 @@ internal suspend fun refreshGeroWidgets(context: Context, staleId: GlanceId? = n
 private fun GeroWidgetCard(content: WidgetContent, showToday: Boolean, stale: Boolean) {
     val context = LocalContext.current
     val width = LocalSize.current.width
-    val largeFont = context.resources.configuration.fontScale >= 1.4f
+    val largeFont = content.largeFont
     val compact = width < 215.dp || largeFont
     val open = actionStartActivity(
         Intent(context, MainActivity::class.java).setAction(geroWidgetOpenToday)
@@ -182,7 +186,7 @@ private fun GeroWidgetCard(content: WidgetContent, showToday: Boolean, stale: Bo
     )
     val plan = content.plan
     val modifier = GlanceModifier.fillMaxSize().appWidgetBackground()
-        .background(ColorProvider(R.color.gero_widget_surface)).cornerRadius(18.dp)
+        .background(R.color.gero_widget_surface).cornerRadius(18.dp)
         .clickable(open).padding(if (compact) 9.dp else 12.dp)
     Column(modifier, verticalAlignment = Alignment.CenterVertically) {
         when {
@@ -232,10 +236,11 @@ private fun TodayWidgetContent(plan: TodayPlan, compact: Boolean, largeFont: Boo
 
 @Composable
 private fun WidgetDoneButton(action: Action) {
+    val context = LocalContext.current
     Text(
-        text = LocalContext.current.getString(R.string.gero_widget_done),
-        style = TextStyle(color = ColorProvider(R.color.gero_widget_forest), fontSize = 13.sp, fontWeight = FontWeight.Bold),
-        modifier = GlanceModifier.clickable(action).background(ColorProvider(R.color.gero_widget_lime))
+        text = context.getString(R.string.gero_widget_done),
+        style = TextStyle(color = ColorProvider(Color(context.getColor(R.color.gero_widget_forest))), fontSize = 13.sp, fontWeight = FontWeight.Bold),
+        modifier = GlanceModifier.clickable(action).background(R.color.gero_widget_lime)
             .cornerRadius(10.dp).padding(horizontal = 14.dp, vertical = 12.dp),
         maxLines = 1,
     )
@@ -243,9 +248,10 @@ private fun WidgetDoneButton(action: Action) {
 
 @Composable
 private fun WidgetText(text: String, color: Int = R.color.gero_widget_ink, size: Int = 14, bold: Boolean = false, maxLines: Int = 1) {
+    val textColor = Color(LocalContext.current.getColor(color))
     Text(
         text = text,
-        style = TextStyle(color = ColorProvider(color), fontSize = size.sp, fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal),
+        style = TextStyle(color = ColorProvider(textColor), fontSize = size.sp, fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal),
         maxLines = maxLines,
     )
 }
