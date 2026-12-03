@@ -78,7 +78,7 @@ class DailyPlanDeviceTest {
     @Test
     fun repeatPresetKeepsSingleProductAndOriginalCompletion() = runBlocking {
         val ctx = InstrumentationRegistry.getInstrumentation().targetContext
-        Room.inMemoryDatabaseBuilder(ctx, GeroDatabase::class.java).build().use { database ->
+        Room.inMemoryDatabaseBuilder(ctx, GeroDatabase::class.java).build().withDatabase { database ->
             val clock = Clock.fixed(Instant.parse("2026-12-02T10:00:00Z"), ZoneOffset.UTC)
             val store = DailyPlanStore(database, listOf(InitialRoutine("oral_am", "Morning care", "Guide")), clock)
             val preset = StarterPlan(
@@ -118,7 +118,7 @@ class DailyPlanDeviceTest {
                 )
                 old.version = schema.getInt("version")
             }
-            Room.databaseBuilder(ctx, GeroDatabase::class.java, name).build().use { modern ->
+            Room.databaseBuilder(ctx, GeroDatabase::class.java, name).build().withDatabase { modern ->
                 val routine = modern.dao().routines("2026-12-02").single()
                 assertEquals("DONE", routine.status)
                 assertTrue(checkNotNull(modern.dao().settings()).weightVisible)
@@ -132,9 +132,15 @@ class DailyPlanDeviceTest {
 
     private suspend fun withStore(test: suspend (DailyPlanStore) -> Unit) {
         val ctx = InstrumentationRegistry.getInstrumentation().targetContext
-        Room.inMemoryDatabaseBuilder(ctx, GeroDatabase::class.java).build().use { database ->
+        Room.inMemoryDatabaseBuilder(ctx, GeroDatabase::class.java).build().withDatabase { database ->
             val clock = Clock.fixed(Instant.parse("2026-12-02T10:00:00Z"), ZoneOffset.UTC)
             test(DailyPlanStore(database, listOf(InitialRoutine("oral_am", "Morning care", "Care guide")), clock))
         }
+    }
+
+    private inline fun <T> GeroDatabase.withDatabase(test: (GeroDatabase) -> T): T = try {
+        test(this)
+    } finally {
+        close()
     }
 }
