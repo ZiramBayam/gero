@@ -4,6 +4,13 @@
 /*.local.json
 *.jks
 *.keystore
+*.p12
+*.pkcs12
+*.db
+*.db-shm
+*.db-wal
+/gero-backup-*.zip
+/release/
 
 # Local Android tooling and outputs
 /local.properties
