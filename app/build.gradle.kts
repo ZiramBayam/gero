@@ -7,6 +7,7 @@ plugins {
 android {
     namespace = "com.gero.personal"
     compileSdk = 37
+    buildToolsVersion = "37.0.0"
 
     defaultConfig {
         applicationId = "com.gero.personal"
@@ -14,6 +15,7 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "1.0.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildFeatures {
@@ -30,8 +32,16 @@ dependencies {
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.material3)
     implementation(libs.compose.ui)
+    implementation(libs.glance.appwidget)
+    implementation(libs.health.connect)
     implementation(libs.kotlinx.json)
     implementation(libs.room.runtime)
+    implementation(libs.work.runtime)
     ksp(libs.room.compiler)
     testImplementation(libs.junit)
+    debugImplementation(libs.compose.test.manifest)
+    androidTestImplementation(platform(libs.compose.bom))
+    androidTestImplementation(libs.compose.test.junit)
+    androidTestImplementation(libs.androidx.test.junit)
+    androidTestImplementation(libs.androidx.test.runner)
 }

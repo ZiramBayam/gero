@@ -12,6 +12,10 @@ fi
 : "${GERO_STORE_PASSWORD:?Set GERO_STORE_PASSWORD in the environment}"
 : "${GERO_KEY_PASSWORD:?Set GERO_KEY_PASSWORD in the environment}"
 
+if [[ -n ${JAVA_HOME:-} ]]; then
+    export PATH="$JAVA_HOME/bin:$PATH"
+fi
+
 unsigned=$1
 destination=$2
 tools="$ANDROID_HOME/build-tools/37.0.0"

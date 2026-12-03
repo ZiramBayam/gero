@@ -9,6 +9,39 @@
     "wake": { "type": "string", "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$" },
     "bedtime": { "type": "string", "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$" },
     "dailyFoodBudget": { "type": "integer", "minimum": 0, "maximum": 1000000000 },
-    "reminders": { "type": "boolean" }
+    "reminders": { "type": "boolean" },
+    "products": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "role"],
+        "properties": {
+          "id": { "$ref": "#/$defs/seedId" },
+          "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+          "role": { "enum": ["CLEANSER", "MOISTURIZER", "SUNSCREEN", "TOOTHPASTE", "OTHER"] },
+          "notes": { "type": "string", "maxLength": 1000 }
+        }
+      }
+    },
+    "routines": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "guide"],
+        "properties": {
+          "id": { "$ref": "#/$defs/seedId" },
+          "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+          "guide": { "type": "string", "minLength": 1, "maxLength": 4000 },
+          "required": { "type": "boolean" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "seedId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,59}$" }
   }
 }
