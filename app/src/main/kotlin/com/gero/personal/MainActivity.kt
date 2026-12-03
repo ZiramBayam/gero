@@ -170,6 +170,7 @@ private fun GeroApp(model: GeroViewModel) {
     val context = LocalContext.current
     var openGuide by rememberSaveable { mutableStateOf<String?>(null) }
     var openHabit by rememberSaveable { mutableStateOf<String?>(null) }
+    var habitAlertTime by rememberSaveable { mutableStateOf<Long?>(null) }
     var editingHabit by rememberSaveable { mutableStateOf(false) }
     var newHabitId by rememberSaveable { mutableStateOf<String?>(null) }
     var showHabits by rememberSaveable { mutableStateOf(false) }
@@ -282,7 +283,10 @@ private fun GeroApp(model: GeroViewModel) {
                 nutritionLaunch = NutritionLaunch.AddMeal
                 tab = GeroTab.NUTRITION
             }
-            "habit" -> openHabit = alert.target?.takeIf { target -> habits.any { it.id == target } }
+            "habit" -> {
+                openHabit = alert.target?.takeIf { target -> habits.any { it.id == target } }
+                habitAlertTime = alert.millis.takeIf { openHabit != null }
+            }
             "movement", "break" -> openLogs(JourneyLogsSection.RECORDS, JourneyLogKind.ACTIVITY)
             "maintenance", "stock" -> tab = GeroTab.CARE
             "review" -> { tab = GeroTab.JOURNEY; showReview = true }
@@ -316,7 +320,10 @@ private fun GeroApp(model: GeroViewModel) {
             showHealth -> showHealth = false
             showOutdoor -> showOutdoor = false
             editingHabit -> editingHabit = false
-            openHabit != null -> openHabit = null
+            openHabit != null -> {
+                openHabit = null
+                habitAlertTime = null
+            }
             showHabits -> showHabits = false
             openGuide != null -> openGuide = null
             mainPage -> tab = GeroTab.TODAY
@@ -459,13 +466,15 @@ private fun GeroApp(model: GeroViewModel) {
                         } else if (habit != null) {
                             HabitDetail(
                                 habit, current.plan.date,
-                                onBack = { openHabit = null },
+                                onBack = { openHabit = null; habitAlertTime = null },
                                 onEdit = { editingHabit = true },
                                 onArchive = { model.saveHabit(habit.id, habit.next.copy(archived = !habit.next.archived)) {} },
                                 onLog = { event, date, amount, note -> model.logHabit(event, habit.id, date, amount, note) },
                                 onSkip = { date -> model.skipHabit(habit.id, date) },
                                 onEditSession = model::editHabitSession,
                                 onRemove = model::removeHabitSession,
+                                notificationLog = habitAlertTime,
+                                onNotificationLogHandled = { habitAlertTime = null },
                             )
                         } else if (showHabits) {
                             TextButton(onClick = { showHabits = false }) { Text(stringResource(R.string.back)) }

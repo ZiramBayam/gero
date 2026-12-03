@@ -51,9 +51,17 @@ internal class DailyAlertDelivery(context: Context, private val clock: Clock = C
         val dates = listOf(now.toLocalDate(), now.toLocalDate().plusDays(1))
         val channelsEnabled = settings != null && notificationPermission(app) && notifications.areNotificationsEnabled()
         val prefs = db.reminders().preferences() ?: ReminderPreferences()
+        val stockTags = if (channelsEnabled && prefs.stockNudge) currentStockTags() else emptySet()
         val candidates = if (channelsEnabled) dates.flatMap { candidates(it, now, zone, prefs) } else emptyList()
         val wanted = candidates.associateBy { it.id }
         for (previous in active.values) {
+            if (previous.group == "stock" && previous.delivered) {
+                if (previous.target !in stockTags) {
+                    notifications.cancel(previous.id, 0)
+                    dao.delete(previous.id)
+                }
+                continue
+            }
             if (previous.id !in wanted && (!previous.delivered || previous.date < now.toLocalDate().minusDays(7).toString())) {
                 cancelAlarm(previous)
                 notifications.cancel(previous.id, 0)
@@ -65,7 +73,9 @@ internal class DailyAlertDelivery(context: Context, private val clock: Clock = C
         for (candidate in candidates) {
             val old = active[candidate.id]
             if (old?.delivered == true) continue
-            val next = old?.takeIf { it.snoozed && it.millis + 2 * 60 * 60 * 1000L > clock.millis() } ?: candidate
+            val next = old?.takeIf {
+                (it.snoozed || it.group == "stock") && it.millis + 2 * 60 * 60 * 1000L > clock.millis()
+            } ?: candidate
             if (next.millis <= clock.millis()) {
                 if (old != null && next.millis != old.millis) {
                     cancelAlarm(old)
@@ -77,6 +87,11 @@ internal class DailyAlertDelivery(context: Context, private val clock: Clock = C
             arm(next)
         }
     }
+
+    private suspend fun currentStockTags(): Set<String> = db.careDao().products().first()
+        .filter { it.status in setOf(CareProductStatus.LOW, CareProductStatus.EMPTY) }
+        .map { "${it.id}-${it.status.name}" }
+        .toSet()
 
     private suspend fun candidates(
         date: LocalDate, now: LocalDateTime, zone: ZoneId, prefs: ReminderPreferences,
@@ -126,11 +141,8 @@ internal class DailyAlertDelivery(context: Context, private val clock: Clock = C
         }
         if (prefs.stockNudge && date == today) {
             val delivered = dao.all().filter { it.group == "stock" && it.delivered }.mapNotNull { it.target }.toSet()
-            for (stock in db.careDao().products().first()) {
-                if (stock.status in setOf(CareProductStatus.LOW, CareProductStatus.EMPTY)) {
-                    val tag = "${stock.id}-${stock.status.name}"
-                    if (tag !in delivered) add("stock", (now.hour * 60 + now.minute + 2).coerceAtMost(1439), tag)
-                }
+            for (tag in currentStockTags() - delivered) {
+                add("stock", (now.hour * 60 + now.minute + 2).coerceAtMost(1439), tag)
             }
         }
         if (!protected) {
@@ -162,7 +174,12 @@ internal class DailyAlertDelivery(context: Context, private val clock: Clock = C
             val date = now.toLocalDate()
             if (value.date != date.toString()) return@withTransaction
             val prefs = db.reminders().preferences() ?: ReminderPreferences()
-            val valid = candidates(date, now, zone, prefs).any { it.id == value.id } || value.group == "stock"
+            val valid = if (value.group == "stock") {
+                prefs.stockNudge && value.target in currentStockTags() &&
+                    notifications.getNotificationChannel("stock")?.importance != NotificationManager.IMPORTANCE_NONE
+            } else {
+                candidates(date, now, zone, prefs).any { it.id == value.id }
+            }
             if (!valid || !notificationPermission(app) || !notifications.areNotificationsEnabled()) return@withTransaction
             when (operation) {
                 deliverAlert -> {

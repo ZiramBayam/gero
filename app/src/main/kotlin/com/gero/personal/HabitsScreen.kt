@@ -78,11 +78,19 @@ internal fun HabitDetail(
     onSkip: (LocalDate) -> Unit,
     onEditSession: (String, Int, String) -> Unit,
     onRemove: (String) -> Unit,
+    notificationLog: Long? = null,
+    onNotificationLogHandled: () -> Unit = {},
 ) {
     val config = habit.today ?: habit.next
     var logForm by rememberSaveable { mutableStateOf(false) }
     var editId by rememberSaveable { mutableStateOf<String?>(null) }
     var confirm by rememberSaveable { mutableStateOf<String?>(null) }
+    androidx.compose.runtime.LaunchedEffect(notificationLog) {
+        if (notificationLog != null) {
+            if (config.measure != HabitMeasure.DONE && config.loggable(date)) logForm = true
+            onNotificationLogHandled()
+        }
+    }
     TextButton(onClick = onBack) { Text(stringResource(R.string.back)) }
     Text(config.title, style = MaterialTheme.typography.headlineMedium)
     if (config.description.isNotBlank()) Text(config.description)
