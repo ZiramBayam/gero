@@ -4,6 +4,7 @@
     <string name="welcome_summary">Rawat diri lewat langkah kecil setiap hari.</string>
     <string name="start_with_defaults">Start with defaults</string>
     <string name="import_plan">Import personal plan</string>
+    <string name="import_saved">Produk dan rutinitas dari preset sudah disimpan. Catatan yang ada tetap tersimpan.</string>
     <string name="import_error">File ini tidak bisa dibaca sebagai preset Gero. Pilih file yang sesuai lalu coba lagi.</string>
     <string name="data_error">Data Gero belum bisa dibuka. Coba lagi.</string>
     <string name="save_error">Perubahan belum tersimpan. Coba lagi.</string>
@@ -20,6 +21,9 @@
     <string name="invalid_budget">Masukkan jumlah rupiah yang valid.</string>
     <string name="start_my_plan">Start my plan</string>
     <string name="today_title">Today</string>
+    <string name="today_quick_log">Quick log</string>
+    <string name="today_add_meal">Catat makan</string>
+    <string name="today_add_expense">Catat pengeluaran</string>
     <string name="required_routines">Required routines</string>
     <string name="routine_progress">%1$d / %2$d</string>
     <string name="streak_days">%1$d hari</string>
@@ -44,8 +48,13 @@
     <string name="skin_am_title">Morning skincare</string>
     <string name="skin_pm_title">Evening skincare</string>
     <string name="oral_pm_title">Evening oral care</string>
+    <string name="body_daily_title">Body care</string>
+    <string name="wind_down_title">Wind down</string>
     <string name="oral_am_guide">Sikat gigi selama dua menit dengan pasta gigi berfluorida.\nBersihkan lidah dengan lembut jika terasa nyaman.</string>
     <string name="skin_am_guide">Bersihkan wajah dengan lembut.\nPakai pelembap yang cocok.\nPakai sunscreen sesuai petunjuk saat terpapar matahari.</string>
     <string name="skin_pm_guide">Bersihkan wajah dengan lembut.\nPakai pelembap yang cocok.</string>
     <string name="oral_pm_guide">Bersihkan sela gigi.\nSikat gigi selama dua menit dengan pasta gigi berfluorida.</string>
+    <string name="body_daily_guide">Bersihkan kulit dengan lembut.\nKeringkan lipatan dan pilih pakaian bersih.</string>
+    <string name="wind_down_guide">Kurangi kegiatan yang bikin sulit tenang.\nSiapkan waktu istirahat yang cukup.</string>
+    <string name="routine_optional_label">Opsional</string>
 </resources>

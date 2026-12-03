@@ -37,7 +37,7 @@ internal data class MaintenanceEvent(
 
 internal enum class MaintenanceAction { DONE, SKIPPED, SNOOZED, RESCHEDULED }
 
-@Entity(tableName = "care_product")
+@Entity(tableName = "care_product", indices = [Index(value = ["presetId"], unique = true)])
 internal data class CareProduct(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val name: String,
@@ -55,6 +55,7 @@ internal data class CareProduct(
     val price: Long? = null,
     val retailer: String? = null,
     val notes: String? = null,
+    val presetId: String? = null,
 )
 
 @Entity(tableName = "care_shopping", indices = [Index("productId")])
@@ -111,6 +112,9 @@ internal interface CareDao {
 
     @Query("SELECT * FROM care_product WHERE id = :id")
     suspend fun product(id: Long): CareProduct?
+
+    @Query("SELECT EXISTS(SELECT 1 FROM care_product WHERE presetId = :id)")
+    suspend fun hasPresetProduct(id: String): Boolean
 
     @Upsert
     suspend fun saveProduct(product: CareProduct)

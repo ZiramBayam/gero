@@ -6,6 +6,21 @@ import org.junit.Test
 
 class StarterPlanTest {
     @Test
+    fun readsPrivateSeedDataByStableIdAndRejectsDuplicateIds() {
+        val preset = readStarterPlan(
+            """{"version":1,"products":[{"id":"cleanser","name":"Gentle cleanser","role":"CLEANSER"}],
+                "routines":[{"id":"body_daily","title":"Body care","guide":"Wash gently."}]}""",
+        )
+        assertEquals("cleanser", preset.products.single().id)
+        assertEquals(false, preset.routines.single().required)
+        assertThrows(IllegalArgumentException::class.java) {
+            readStarterPlan(
+                """{"version":1,"products":[{"id":"cleanser","name":"A","role":"OTHER"},
+                    {"id":"cleanser","name":"B","role":"OTHER"}]}""",
+            )
+        }
+    }
+    @Test
     fun versionedPresetAppliesOnlyProvidedSettings() {
         val result = readStarterPlan(
             """{"version":1,"wake":"09:15","dailyFoodBudget":25000,"reminders":true}""",
