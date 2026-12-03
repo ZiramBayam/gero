@@ -159,7 +159,7 @@ private fun CareHealthForm(task: CareHealthTodo?, close: () -> Unit, delete: () 
         CareDateField(R.string.care_date, date, { date = it })
         CareField(R.string.care_note, note, { note = it })
         CareHeading(R.string.care_status)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for (option in CareHealthStatus.entries) {
                 FilterChip(status == option, { status = option }, { Text(stringResource(option.label)) })
             }

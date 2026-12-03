@@ -157,19 +157,19 @@ private fun InventoryForm(product: CareProduct?, today: LocalDate, close: () -> 
     ) {
         CareField(R.string.care_name, name, { name = it })
         CareHeading(R.string.care_category)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for (option in CareProductRole.entries) {
                 FilterChip(role == option, { role = option }, { Text(stringResource(option.label)) })
             }
         }
         CareHeading(R.string.care_status)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for (option in CareProductStatus.entries) {
                 FilterChip(status == option, { status = option }, { Text(stringResource(option.label)) })
             }
         }
         CareHeading(R.string.care_linked_routine)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for (option in CareRoutine.entries) {
                 FilterChip(mask and option.mask != 0, { mask = mask xor option.mask }, { Text(stringResource(option.label)) })
             }

@@ -20,9 +20,9 @@
     <string name="gero_widget_done">Done</string>
     <string name="gero_widget_preview_streak">2 hari</string>
     <string name="gero_widget_preview_progress">1 dari 4 selesai</string>
-    <color name="gero_widget_surface">#1C2A23</color>
-    <color name="gero_widget_ink">#F5F3E7</color>
-    <color name="gero_widget_muted">#B7C6B8</color>
-    <color name="gero_widget_lime">#D8F28D</color>
-    <color name="gero_widget_forest">#202E20</color>
+    <color name="gero_widget_surface">@color/gero_surface</color>
+    <color name="gero_widget_ink">@color/gero_text</color>
+    <color name="gero_widget_muted">@color/gero_muted</color>
+    <color name="gero_widget_lime">@color/gero_primary</color>
+    <color name="gero_widget_forest">@color/gero_on_primary</color>
 </resources>

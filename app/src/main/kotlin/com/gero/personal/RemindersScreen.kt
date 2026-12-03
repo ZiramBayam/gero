@@ -73,7 +73,7 @@ internal fun RemindersScreen(
         Surface(shape = MaterialTheme.shapes.medium) {
             Column(
                 Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(reminder.title, style = MaterialTheme.typography.titleMedium)
                 Text(stringResource(R.string.reminder_due, reminder.date, reminder.minute.reminderTimeText()))

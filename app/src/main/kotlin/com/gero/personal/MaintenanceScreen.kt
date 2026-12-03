@@ -80,7 +80,7 @@ internal fun MaintenanceScreen(data: CareSnapshot, today: LocalDate, store: Care
         CareAddButton(R.string.care_mark_done) {
             write({ store.changeMaintenance(task, MaintenanceAction.DONE, today) }, { selectedId = null })
         }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             TextButton(onClick = { rescheduling = true }) { Text(stringResource(R.string.care_reschedule)) }
             if (task.nextDue?.let(LocalDate::parse)?.let { it <= today } == true) {
                 TextButton(onClick = { write({ store.changeMaintenance(task, MaintenanceAction.SNOOZED, today) }, {}) }) {
@@ -167,13 +167,13 @@ private fun MaintenanceForm(task: MaintenanceTask?, today: LocalDate, close: () 
         }
         CareField(R.string.care_title_field, title, { title = it })
         CareHeading(R.string.care_repeat)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             MaintenanceRepeat.entries.forEach { option ->
                 FilterChip(repeat == option, { repeat = option; due = null }, { Text(stringResource(option.label)) })
             }
         }
         when (repeat) {
-            MaintenanceRepeat.WEEKDAYS -> FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            MaintenanceRepeat.WEEKDAYS -> FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (day in DayOfWeek.entries) {
                     val bit = 1 shl day.ordinal
                     FilterChip(mask and bit != 0, { mask = mask xor bit; due = null }, { Text(day.getDisplayName(TextStyle.SHORT, careLocale)) })

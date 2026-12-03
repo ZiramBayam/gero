@@ -281,7 +281,7 @@ private fun CoachingCoverageCard(coverage: CoachingCoverage) = CoachingCard {
 
 @Composable
 private fun CoachingMetric(label: Int, value: String?) {
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(label), style = MaterialTheme.typography.titleSmall)
         Text(value ?: stringResource(R.string.coaching_unknown), color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
@@ -382,7 +382,7 @@ private fun CoachingScheduleEditor(overview: CoachingOverview, enabled: Boolean,
             )
         }
     }
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         OutlinedTextField(hour, { hour = it.filter(Char::isDigit).take(2) }, Modifier.weight(1f),
             label = { Text(stringResource(R.string.coaching_hour)) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), singleLine = true)

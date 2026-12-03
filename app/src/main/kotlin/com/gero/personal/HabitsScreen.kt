@@ -52,7 +52,7 @@ internal fun HabitsList(
     for (habit in visible) {
         val config = if (todayOnly) habit.today ?: habit.next else habit.next
         Surface(shape = MaterialTheme.shapes.medium, onClick = { open(habit.id) }) {
-            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(config.title, style = MaterialTheme.typography.titleMedium)
                 if (config.archived) {
                     Text(stringResource(R.string.habit_archived))

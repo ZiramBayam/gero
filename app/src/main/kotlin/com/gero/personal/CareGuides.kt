@@ -212,7 +212,7 @@ private fun CareGuideContent(routine: CareRoutine, guide: List<String>, products
             contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
             shape = MaterialTheme.shapes.large,
         ) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 CareHeading(R.string.care_adjusted)
                 Text(stringResource(R.string.care_paused_description))
             }
@@ -234,7 +234,7 @@ private fun CareGuideContent(routine: CareRoutine, guide: List<String>, products
             onDismissRequest = { productId = null },
             title = { Text(detail.name) },
             text = {
-                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     InventoryDetails(detail)
                 }
             },
@@ -247,7 +247,7 @@ private fun CareGuideContent(routine: CareRoutine, guide: List<String>, products
 private fun CareNumberedSteps(lines: List<String>) {
     lines.forEachIndexed { index, part ->
         Surface(shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
-            Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 Text((index + 1).toString(), color = MaterialTheme.colorScheme.primary)
                 Text(part, modifier = Modifier.weight(1f))
             }

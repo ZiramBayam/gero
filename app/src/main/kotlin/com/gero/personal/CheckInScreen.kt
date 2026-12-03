@@ -116,7 +116,7 @@ internal fun CheckInScreen(initial: CheckIn?, fromToday: Boolean, onDismiss: () 
     )
 
     Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceVariant) {
-        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             val suggestion = if (suggested == null) stringResource(R.string.check_in_no_suggestion)
                 else stringResource(R.string.check_in_suggested, stringResource(suggested.label))
             Text(suggestion, style = MaterialTheme.typography.titleMedium)

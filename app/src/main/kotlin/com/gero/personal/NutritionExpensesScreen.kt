@@ -157,7 +157,7 @@ internal fun NutritionExpensesScreen(
     }
 
     NutritionHeading(R.string.nutrition_expenses, back)
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         NutritionPeriod.entries.forEach { candidate ->
             FilterChip(
                 selected = candidate == period,

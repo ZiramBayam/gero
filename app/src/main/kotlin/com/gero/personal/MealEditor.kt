@@ -165,7 +165,7 @@ private fun MealComponentEditor(draft: MealComponentFields, update: (MealCompone
         NutritionField(draft.preparation, { update(draft.copy(preparation = it)) }, R.string.nutrition_preparation)
         NutritionField(draft.amount, { update(draft.copy(amount = it)) }, R.string.nutrition_portion, KeyboardType.Decimal)
         Text(stringResource(R.string.nutrition_unit), style = MaterialTheme.typography.labelLarge)
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             MealUnit.entries.chunked(2).forEach { pair ->
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     pair.forEach { unit ->

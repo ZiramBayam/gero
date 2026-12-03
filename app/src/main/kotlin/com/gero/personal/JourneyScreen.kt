@@ -69,7 +69,7 @@ internal fun JourneyScreen(
         }
     }
     Text(stringResource(R.string.journey_title), style = MaterialTheme.typography.displaySmall)
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         FilterChip(streakView, { streakView = true }, { Text(stringResource(R.string.journey_streak)) })
         FilterChip(!streakView, { streakView = false }, { Text(stringResource(R.string.journey_activity)) })
     }

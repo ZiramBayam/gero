@@ -26,7 +26,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -55,9 +54,9 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -127,19 +126,28 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private val geroColors = darkColorScheme(
-    primary = Color(0xFFD8F28D),
-    onPrimary = Color(0xFF202E20),
-    background = Color(0xFF121B17),
-    onBackground = Color(0xFFF5F3E7),
-    surface = Color(0xFF1C2A23),
-    onSurface = Color(0xFFF5F3E7),
-    surfaceVariant = Color(0xFF26372D),
-    onSurfaceVariant = Color(0xFFB7C6B8),
-    outline = Color(0xFF768778),
+@Composable
+private fun geroColors() = darkColorScheme(
+    primary = colorResource(R.color.gero_primary),
+    onPrimary = colorResource(R.color.gero_on_primary),
+    primaryContainer = colorResource(R.color.gero_raised),
+    onPrimaryContainer = colorResource(R.color.gero_primary),
+    secondary = colorResource(R.color.gero_muted),
+    onSecondary = colorResource(R.color.gero_background),
+    secondaryContainer = colorResource(R.color.gero_raised),
+    onSecondaryContainer = colorResource(R.color.gero_primary),
+    tertiary = colorResource(R.color.gero_primary),
+    onTertiary = colorResource(R.color.gero_on_primary),
+    background = colorResource(R.color.gero_background),
+    onBackground = colorResource(R.color.gero_text),
+    surface = colorResource(R.color.gero_surface),
+    onSurface = colorResource(R.color.gero_text),
+    surfaceVariant = colorResource(R.color.gero_raised),
+    onSurfaceVariant = colorResource(R.color.gero_muted),
+    surfaceContainer = colorResource(R.color.gero_surface),
+    surfaceContainerHigh = colorResource(R.color.gero_raised),
+    outline = colorResource(R.color.gero_border),
 )
-private val ivory = Color(0xFFEEF1DB)
-private val forest = Color(0xFF202E20)
 private val indonesian = Locale.forLanguageTag("id-ID")
 private val dateFormat = DateTimeFormatter.ofPattern("EEEE, d MMMM", indonesian)
 private val clockFormat = DateTimeFormatter.ofPattern("HH:mm", Locale.ROOT)
@@ -332,7 +340,7 @@ private fun GeroApp(model: GeroViewModel) {
         }
     }
 
-    MaterialTheme(colorScheme = geroColors) {
+    MaterialTheme(colorScheme = geroColors()) {
         Scaffold(
             snackbarHost = { SnackbarHost(snackbar) },
             bottomBar = {
@@ -358,7 +366,7 @@ private fun GeroApp(model: GeroViewModel) {
                     .fillMaxSize()
                     .padding(padding)
                     .verticalScroll(scroll)
-                    .padding(horizontal = 20.dp, vertical = 16.dp),
+                    .padding(horizontal = 16.dp, vertical = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 problem?.let {
@@ -603,7 +611,7 @@ private fun Setup(plan: StarterPlan, back: () -> Unit, save: (StarterPlan) -> Un
     SetupField(wake, { wake = it }, R.string.wake_time, submitted && wakeMinutes == null, R.string.invalid_time)
     SetupField(bed, { bed = it }, R.string.bedtime, submitted && bedMinutes == null, R.string.invalid_time)
     SetupField(food, { food = it }, R.string.food_budget, submitted && budget == null, R.string.invalid_budget, KeyboardType.Number)
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         Column(Modifier.weight(1f)) {
             Text(stringResource(R.string.setup_reminders))
             Text(stringResource(R.string.setup_reminders_hint), style = MaterialTheme.typography.bodySmall)
@@ -676,13 +684,13 @@ private fun Today(
         TextButton(onClick = editCheckIn) { Text(stringResource(R.string.check_in_open)) }
     }
     TextButton(onClick = editDay) { Text(stringResource(R.string.edit_day)) }
-    Surface(color = ivory, contentColor = forest, shape = MaterialTheme.shapes.extraLarge) {
+    Surface(color = MaterialTheme.colorScheme.surfaceVariant, shape = MaterialTheme.shapes.extraLarge) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(18.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (next != null) Text(stringResource(R.string.next_up), style = MaterialTheme.typography.labelMedium)
                 val title = when {
                     recovery -> stringResource(R.string.recovery_title)
@@ -698,7 +706,7 @@ private fun Today(
                 Text(title, style = MaterialTheme.typography.headlineSmall)
                 Text(detail)
                 if (next != null) {
-                    Button(onClick = { done(next) }, colors = ButtonDefaults.buttonColors(containerColor = forest, contentColor = ivory)) {
+                    Button(onClick = { done(next) }) {
                         Text(stringResource(R.string.mark_done))
                     }
                 }
@@ -754,7 +762,7 @@ private fun Today(
 @Composable
 private fun StreakCard(plan: TodayPlan) {
     Surface(shape = MaterialTheme.shapes.large) {
-        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.streak_title), style = MaterialTheme.typography.titleMedium)
             Text(stringResource(R.string.streak_days, plan.streak.current), color = MaterialTheme.colorScheme.primary)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {

@@ -29,7 +29,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -274,10 +273,10 @@ private fun NutritionDashboard(
     NutritionHeading(R.string.nutrition_title, action = { Button(onClick = onAdd) { Text(stringResource(R.string.nutrition_add_meal)) } })
     Text(nutritionDate(date), color = MaterialTheme.colorScheme.onSurfaceVariant)
     Card(
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFEEF1DB), contentColor = Color(0xFF202E20)),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
         shape = RoundedCornerShape(24.dp),
     ) {
-        Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.nutrition_budget), style = MaterialTheme.typography.titleMedium)
             val limit = day.budget.limit
             val remaining = day.budget.remaining
@@ -383,10 +382,10 @@ private fun MealList(records: List<MealRecord>, show: (MealRecord) -> Unit) {
             if (index > 0) HorizontalDivider()
             Row(
                 Modifier.fillMaxWidth().clickable(role = Role.Button) { show(record) }.padding(16.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(record.title, style = MaterialTheme.typography.titleMedium)
                     Text(nutritionTime(record.whenLogged), style = MaterialTheme.typography.bodySmall)
                 }
@@ -444,7 +443,7 @@ internal fun NutritionHeading(title: Int, back: (() -> Unit)? = null, action: @C
     if (back != null) TextButton(onClick = back) { Text(stringResource(R.string.nutrition_back)) }
     Row(
         Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(stringResource(title), modifier = Modifier.weight(1f), style = MaterialTheme.typography.headlineSmall)
@@ -464,7 +463,7 @@ internal fun NutritionRow(title: String, supporting: String, pick: (() -> Unit)?
     Card(shape = RoundedCornerShape(15.dp)) {
         Column(
             (if (pick == null) Modifier else Modifier.clickable(role = Role.Button, onClick = pick)).fillMaxWidth().padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(title, style = MaterialTheme.typography.titleMedium)
             if (supporting.isNotBlank()) Text(supporting, style = MaterialTheme.typography.bodySmall)
