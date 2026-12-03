@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="check_in_title">Check-in</string>
+    <string name="check_in_intro">Gimana kabarmu hari ini? Isi yang kamu tahu, lalu pilih ritme yang cocok.</string>
+    <string name="check_in_sleep">Tidur (opsional)</string>
+    <string name="check_in_use_times">Isi jam tidur dan bangun</string>
+    <string name="check_in_use_duration">Isi perkiraan durasi</string>
+    <string name="check_in_minutes">Durasi tidur (menit)</string>
+    <string name="check_in_sleep_start">Jam mulai tidur (HH:mm)</string>
+    <string name="check_in_sleep_end">Jam bangun (HH:mm)</string>
+    <string name="check_in_invalid_sleep">Isi durasi 1–1439 menit atau dua jam yang berbeda dengan format HH:mm.</string>
+    <string name="check_in_comfort">Energi dan kenyamanan</string>
+    <string name="comfort_good">Baik</string>
+    <string name="comfort_okay">Cukup</string>
+    <string name="comfort_low">Rendah</string>
+    <string name="check_in_availability">Waktu dan ruang hari ini</string>
+    <string name="check_in_discomfort">Gerak terasa tidak nyaman</string>
+    <string name="check_in_note">Catatan (opsional)</string>
+    <string name="check_in_no_suggestion">Pilih ritmemu sendiri</string>
+    <string name="check_in_suggested">Saran Gero: %1$s</string>
+    <string name="check_in_override_note">Gerak tetap opsional. Berhenti dan istirahat jika terasa tidak nyaman.</string>
+    <string name="check_in_save">Simpan check-in</string>
+    <string name="check_in_skip">Lewati hari ini</string>
+    <string name="check_in_open">Edit check-in</string>
+    <string name="mode_normal">Normal</string>
+    <string name="mode_busy">Busy</string>
+    <string name="mode_recovery">Recovery</string>
+    <string name="mode_normal_detail">Rutinitas inti pagi dan malam.</string>
+    <string name="mode_busy_detail">Rutinitas inti dengan panduan ringkas.</string>
+    <string name="mode_recovery_detail">Semua rutinitas opsional. Streak tetap terlindungi.</string>
+    <string name="recovery_title">Saatnya ambil jeda</string>
+    <string name="recovery_optional">Perawatan opsional</string>
+    <string name="busy_today_title">Satu langkah dulu</string>
+    <string name="busy_today_summary">Hari padat? Ambil rutinitas inti satu per satu.</string>
+</resources>

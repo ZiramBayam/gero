@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="edit_day">Edit Day</string>
+    <string name="edit_day_intro">Pilih rutinitas wajib untuk hari ini. Catatan yang sudah tersimpan tetap ada.</string>
+    <string name="edit_day_pause">Jadwalkan jeda hari ini</string>
+    <string name="edit_day_pause_help">Hari ini terlindungi dan rutinitas jadi opsional.</string>
+    <string name="edit_day_neutral_help">Hari ini akan jadi hari netral.</string>
+    <string name="routine_templates">Routine templates</string>
+    <string name="routine_templates_apply_tomorrow">Perubahan template berlaku mulai besok.</string>
+    <string name="routine_template_active">Template aktif</string>
+    <string name="routine_archived_format">%1$s · diarsipkan</string>
+    <string name="routine_skip">Lewati rutinitas</string>
+    <string name="routine_skipped">Dilewati</string>
+    <string name="routine_change_saved">Perubahan rutinitas tersimpan.</string>
+    <string name="routine_correct">Koreksi rutinitas</string>
+    <string name="routine_correct_day">Rutinitas · %1$s</string>
+    <string name="routine_correct_intro">Ubah status sesuai aktivitas yang benar-benar dilakukan.</string>
+    <string name="routine_no_required">Tidak ada rutinitas wajib</string>
+</resources>
