@@ -1,0 +1,28 @@
+<resources>
+    <string name="gero_widget_progress_title">Gero · Progress</string>
+    <string name="gero_widget_today_title">Gero · Today</string>
+    <string name="gero_widget_progress_description">Streak dan progres rutinitas wajib</string>
+    <string name="gero_widget_today_description">Today dan tugas berikutnya</string>
+    <string name="gero_widget_streak">%1$d hari</string>
+    <string name="gero_widget_progress">%1$d dari %2$d selesai</string>
+    <string name="gero_widget_progress_short">%1$d/%2$d selesai</string>
+    <string name="gero_widget_no_required">Tidak ada rutinitas wajib</string>
+    <string name="gero_widget_next">Rutinitas berikutnya</string>
+    <string name="gero_widget_morning">Perawatan pagi</string>
+    <string name="gero_widget_evening">Perawatan malam</string>
+    <string name="gero_widget_care">Perawatan harian</string>
+    <string name="gero_widget_complete">Rutinitas sudah selesai</string>
+    <string name="gero_widget_no_plan">Belum ada rencana hari ini.</string>
+    <string name="gero_widget_unavailable">Buka Gero untuk memuat rencana.</string>
+    <string name="gero_widget_changed">Rencana sudah berubah</string>
+    <string name="gero_widget_open">Open Gero</string>
+    <string name="gero_widget_open_today">Open Today</string>
+    <string name="gero_widget_done">Done</string>
+    <string name="gero_widget_preview_streak">2 hari</string>
+    <string name="gero_widget_preview_progress">1 dari 4 selesai</string>
+    <color name="gero_widget_surface">#1C2A23</color>
+    <color name="gero_widget_ink">#F5F3E7</color>
+    <color name="gero_widget_muted">#B7C6B8</color>
+    <color name="gero_widget_lime">#D8F28D</color>
+    <color name="gero_widget_forest">#202E20</color>
+</resources>
