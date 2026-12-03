@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="health_title">Health Connect</string>
+    <string name="health_rationale">Gero membaca jumlah langkah jika kamu mengizinkan. Data tersimpan di perangkat ini. Catatan manual tetap bisa dipakai kapan saja.</string>
+    <string name="health_unavailable">Health Connect tidak tersedia di perangkat ini.</string>
+    <string name="health_provider_required">Health Connect perlu dipasang atau diperbarui.</string>
+    <string name="health_denied">Akses langkah belum diizinkan.</string>
+    <string name="health_connected">Akses langkah aktif.</string>
+    <string name="health_failed">Health Connect belum bisa diakses. Coba lagi.</string>
+    <string name="health_allow">Izinkan baca langkah</string>
+    <string name="health_install">Buka Health Connect</string>
+    <string name="health_step_count">%1$,d langkah hari ini</string>
+    <string name="health_unknown">Jumlah langkah belum diketahui.</string>
+    <string name="health_last_sync">Terakhir sinkron %1$s</string>
+    <string name="health_refresh">Sinkronkan langkah</string>
+    <string name="health_clear">Hapus salinan langkah di Gero</string>
+</resources>

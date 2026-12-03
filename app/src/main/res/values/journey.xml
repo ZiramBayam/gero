@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="journey_title">Journey</string>
+    <string name="journey_streak">Streak</string>
+    <string name="journey_activity">Activity</string>
+    <string name="previous_month">Bulan sebelumnya</string>
+    <string name="next_month">Bulan berikutnya</string>
+    <string name="activity_recorded">Ada catatan</string>
+    <string name="no_activity_records">Belum ada catatan</string>
+    <string name="journey_activity_legend">Hijau menandai tanggal dengan catatan.</string>
+    <string name="journey_streak_legend">Hijau · selesai   ◇ Recovery   ○ netral   × terlewat</string>
+    <string name="journey_streak_summary">%1$d hari saat ini · %2$d terpanjang · %3$d total</string>
+    <string name="journey_sleep_record">Tidur · %1$d menit</string>
+    <string name="journey_meal_record">%1$s · Rp%2$s</string>
+    <string name="journey_logged_records">%1$d catatan gerak, tidur, atau berat</string>
+    <string name="journey_open_logs">Buka catatan hari ini</string>
+</resources>

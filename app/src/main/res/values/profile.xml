@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_title">Profile</string>
+    <string name="profile_time_zone">Zona waktu, misalnya Asia/Jakarta</string>
+    <string name="profile_device_zone">Zona waktu perangkat</string>
+    <string name="profile_use_device_zone">Gunakan</string>
+    <string name="profile_weight_visible">Tampilkan catatan berat badan</string>
+    <string name="today_add_walk">Catat gerak</string>
+    <string name="today_add_sleep">Catat tidur</string>
+    <string name="today_add_weight">Catat berat badan</string>
+</resources>
