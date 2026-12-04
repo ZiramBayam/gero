@@ -96416,6 +96416,33 @@
             },
             {
               "type": "frame",
+              "id": "MJaP7",
+              "name": "Buka pemilih bulan",
+              "width": "fill_container",
+              "height": 48,
+              "fill": "$gero-raised",
+              "cornerRadius": 8,
+              "padding": [
+                0,
+                16
+              ],
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "of4p4",
+                  "name": "Buka pemilih bulan teks",
+                  "fill": "$gero-text",
+                  "content": "Lihat tanggal per bulan",
+                  "fontFamily": "Manrope",
+                  "fontSize": 14,
+                  "fontWeight": "800"
+                }
+              ]
+            },
+            {
+              "type": "frame",
               "id": "mNveW",
               "name": "Peta tanggal satu tahun",
               "width": "fill_container",
@@ -100416,33 +100443,6 @@
               "fontFamily": "Manrope",
               "fontSize": 12,
               "fontWeight": "600"
-            },
-            {
-              "type": "frame",
-              "id": "MJaP7",
-              "name": "Buka pemilih bulan",
-              "width": "fill_container",
-              "height": 48,
-              "fill": "$gero-raised",
-              "cornerRadius": 8,
-              "padding": [
-                0,
-                16
-              ],
-              "justifyContent": "center",
-              "alignItems": "center",
-              "children": [
-                {
-                  "type": "text",
-                  "id": "of4p4",
-                  "name": "Buka pemilih bulan teks",
-                  "fill": "$gero-text",
-                  "content": "Lihat tanggal per bulan",
-                  "fontFamily": "Manrope",
-                  "fontSize": 14,
-                  "fontWeight": "800"
-                }
-              ]
             }
           ]
         },
@@ -100863,6 +100863,33 @@
                       "fontWeight": "800"
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "lBIaI",
+              "name": "Buka pemilih bulan",
+              "width": "fill_container",
+              "height": 48,
+              "fill": "$gero-raised",
+              "cornerRadius": 8,
+              "padding": [
+                0,
+                16
+              ],
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "bjdtN",
+                  "name": "Buka pemilih bulan teks",
+                  "fill": "$gero-text",
+                  "content": "Lihat tanggal per bulan",
+                  "fontFamily": "Manrope",
+                  "fontSize": 14,
+                  "fontWeight": "800"
                 }
               ]
             },
@@ -104904,33 +104931,6 @@
               "fontFamily": "Manrope",
               "fontSize": 12,
               "fontWeight": "600"
-            },
-            {
-              "type": "frame",
-              "id": "lBIaI",
-              "name": "Buka pemilih bulan",
-              "width": "fill_container",
-              "height": 48,
-              "fill": "$gero-raised",
-              "cornerRadius": 8,
-              "padding": [
-                0,
-                16
-              ],
-              "justifyContent": "center",
-              "alignItems": "center",
-              "children": [
-                {
-                  "type": "text",
-                  "id": "bjdtN",
-                  "name": "Buka pemilih bulan teks",
-                  "fill": "$gero-text",
-                  "content": "Lihat tanggal per bulan",
-                  "fontFamily": "Manrope",
-                  "fontSize": 14,
-                  "fontWeight": "800"
-                }
-              ]
             }
           ]
         },

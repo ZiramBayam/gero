@@ -52,7 +52,6 @@ import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
-import java.time.YearMonth
 import java.time.ZoneId
 import java.util.UUID
 
@@ -225,7 +224,7 @@ internal class GeroViewModel(private val application: Application) : AndroidView
         _screen.value = GeroScreen.CheckInPrompt(current.plan, fromToday = true)
     }
 
-    suspend fun loadJourney(month: YearMonth) = store.journey(month)
+    suspend fun loadJourney(year: Int) = store.journey(year)
 
     fun showTodayFromWidget() = updating(R.string.data_error, load = true) {
         val today = store.loadToday()

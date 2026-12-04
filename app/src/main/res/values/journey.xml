@@ -2,14 +2,22 @@
 <resources>
     <string name="journey_title">Journey</string>
     <string name="journey_streak">Streak</string>
-    <string name="journey_activity">Activity</string>
+    <string name="journey_activity">Aktivitas</string>
     <string name="previous_month">Bulan sebelumnya</string>
     <string name="next_month">Bulan berikutnya</string>
     <string name="activity_recorded">Ada catatan</string>
     <string name="no_activity_records">Belum ada catatan</string>
     <string name="journey_activity_legend">Hijau menandai tanggal dengan catatan.</string>
-    <string name="journey_streak_legend">Hijau · selesai   ◇ Recovery   ○ netral   × terlewat</string>
-    <string name="journey_streak_summary">%1$d hari saat ini · %2$d terpanjang · %3$d total</string>
+    <string name="journey_streak_legend">Hijau · rutinitas selesai. Lingkaran hijau kosong · Recovery.</string>
+    <string name="journey_streak_summary">%1$d hari beruntun di akhir periode · %2$d rekor · %3$d hari selesai</string>
+    <string name="journey_previous_year">Tahun sebelumnya</string>
+    <string name="journey_next_year">Tahun berikutnya</string>
+    <string name="journey_active_days">%1$d hari dengan catatan</string>
+    <string name="journey_open_months">Lihat tanggal per bulan</string>
+    <string name="journey_back_year">Kembali ke tahun</string>
+    <string name="journey_back_month">Kembali ke bulan</string>
+    <string name="journey_quarter_activity">%1$s sampai %2$s, %3$d hari dengan catatan</string>
+    <string name="journey_quarter_streak">%1$s sampai %2$s, %3$d hari rutinitas selesai</string>
     <string name="journey_sleep_record">Tidur · %1$d menit</string>
     <string name="journey_meal_record">%1$s · Rp%2$s</string>
     <string name="journey_logged_records">%1$d catatan gerak, tidur, atau berat</string>

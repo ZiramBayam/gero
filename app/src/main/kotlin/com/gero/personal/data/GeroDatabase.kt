@@ -109,6 +109,18 @@ internal interface GeroDao {
     @Query("SELECT * FROM daily_check_in WHERE date BETWEEN :from AND :through AND sleepMinutes IS NOT NULL")
     suspend fun sleepRecords(from: String, through: String): List<DailyCheckIn>
 
+    @Query("""
+        SELECT MIN(date) FROM (
+            SELECT date FROM routine_instance WHERE status = 'DONE'
+            UNION ALL SELECT date FROM daily_check_in WHERE sleepMinutes IS NOT NULL
+            UNION ALL SELECT date FROM habit_session WHERE removed = 0
+            UNION ALL SELECT date FROM meal_entry WHERE saved = 0
+            UNION ALL SELECT localDate AS date FROM journey_log
+                WHERE removedAt IS NULL AND (:showWeight OR kind != 'WEIGHT')
+        )
+    """)
+    suspend fun earliestJourneyDate(showWeight: Boolean): String?
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun saveCheckIn(value: DailyCheckIn)
 

@@ -14,7 +14,6 @@ import com.gero.personal.domain.dayStatus
 import com.gero.personal.domain.streakStats
 import java.time.Clock
 import java.time.LocalDate
-import java.time.YearMonth
 import java.time.ZoneId
 
 internal data class InitialRoutine(val key: String, val title: String, val guide: String, val required: Boolean = true)
@@ -200,12 +199,15 @@ internal class DailyPlanStore(
         if (today(settings).toString() == task.date) dao.reschedule(task.date, task.routineKey, minute)
     }
 
-    suspend fun journey(month: YearMonth): JourneyMonth = database.withTransaction {
+    suspend fun journey(year: Int): JourneyYear = database.withTransaction {
         val settings = checkNotNull(dao.settings())
         val today = today(settings)
         val start = LocalDate.parse(settings.startDate)
-        val first = month.atDay(1).toString()
-        val through = minOf(month.atEndOfMonth(), today).toString()
+        val earliest = dao.earliestJourneyDate(settings.weightVisible)?.let(LocalDate::parse)?.let { minOf(it, start) } ?: start
+        val startOfYear = LocalDate.of(year, 1, 1)
+        val first = startOfYear.toString()
+        val last = minOf(startOfYear.withDayOfYear(startOfYear.lengthOfYear()), today)
+        val through = last.toString()
         val routines = dao.completedRoutines(first, through).groupBy { it.date }
         val sleep = dao.sleepRecords(first, through).associateBy { it.date }
         val habits = database.habits().activity(first, through).groupBy { it.date }
@@ -214,7 +216,7 @@ internal class DailyPlanStore(
             .filter { settings.weightVisible || it.kind != "WEIGHT" }
             .groupBy { it.localDate }
         val status = dayStatuses(start, today)
-        val days = (1..month.lengthOfMonth()).map(month::atDay).associateWith { day ->
+        val days = (1..startOfYear.lengthOfYear()).map(startOfYear::withDayOfYear).associateWith { day ->
             val key = day.toString()
             JourneyDay(
                 streak = status(day),
@@ -227,7 +229,7 @@ internal class DailyPlanStore(
                 ),
             )
         }
-        JourneyMonth(month, start, today, days, stats(start, today, status))
+        JourneyYear(year, start, earliest, today, days, stats(maxOf(start, startOfYear), last, status))
     }
 
     private suspend fun dayStatuses(start: LocalDate, today: LocalDate): (LocalDate) -> DayStatus {

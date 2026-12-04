@@ -138,6 +138,8 @@ private fun geroColors() = darkColorScheme(
     onSecondaryContainer = colorResource(R.color.gero_primary),
     tertiary = colorResource(R.color.gero_primary),
     onTertiary = colorResource(R.color.gero_on_primary),
+    tertiaryContainer = colorResource(R.color.gero_raised),
+    onTertiaryContainer = colorResource(R.color.gero_primary),
     background = colorResource(R.color.gero_background),
     onBackground = colorResource(R.color.gero_text),
     surface = colorResource(R.color.gero_surface),
@@ -530,7 +532,7 @@ private fun GeroApp(model: GeroViewModel) {
                                     }
                                     GeroTab.JOURNEY -> {
                                         JourneyScreen(
-                                            current.plan.date, model::loadJourney, { routineHistory = it.toString() },
+                                            current.plan.date, journeyScroll, model::loadJourney, { routineHistory = it.toString() },
                                             { openLogs(JourneyLogsSection.RECORDS, date = it) },
                                         )
                                         TextButton(onClick = { openLogs(JourneyLogsSection.TRENDS) }) {
@@ -684,7 +686,7 @@ private fun Today(
         TextButton(onClick = editCheckIn) { Text(stringResource(R.string.check_in_open)) }
     }
     TextButton(onClick = editDay) { Text(stringResource(R.string.edit_day)) }
-    Surface(color = MaterialTheme.colorScheme.surfaceVariant, shape = MaterialTheme.shapes.extraLarge) {
+    Surface(color = MaterialTheme.colorScheme.surfaceVariant, contentColor = MaterialTheme.colorScheme.onSurface, shape = MaterialTheme.shapes.extraLarge) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(18.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),

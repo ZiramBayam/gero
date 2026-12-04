@@ -1,41 +1,47 @@
 package com.gero.personal
 
-import androidx.compose.foundation.horizontalScroll
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.unit.dp
-import com.gero.personal.data.JourneyDay
-import com.gero.personal.data.JourneyMonth
+import com.gero.personal.data.JourneyYear
 import com.gero.personal.domain.DayStatus
 import com.gero.personal.domain.calendarWeeks
 import kotlinx.coroutines.CancellationException
-import java.time.DayOfWeek
+import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
@@ -49,33 +55,37 @@ private val recordDateFormat = DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy", 
 @Composable
 internal fun JourneyScreen(
     today: LocalDate,
-    load: suspend (YearMonth) -> JourneyMonth,
+    scroll: ScrollState,
+    load: suspend (Int) -> JourneyYear,
     correctRoutines: (LocalDate) -> Unit,
     openLogs: (LocalDate) -> Unit,
 ) {
-    var displayed by rememberSaveable { mutableStateOf(YearMonth.from(today).toString()) }
-    var selected by rememberSaveable { mutableStateOf(today.toString()) }
+    var year by rememberSaveable { mutableIntStateOf(today.year) }
+    var monthNumber by rememberSaveable { mutableStateOf<Int?>(null) }
+    var selected by rememberSaveable { mutableStateOf<String?>(null) }
     var streakView by rememberSaveable { mutableStateOf(false) }
     var retry by rememberSaveable { mutableIntStateOf(0) }
-    val month = YearMonth.parse(displayed)
-    val result by produceState<Result<JourneyMonth>?>(null, month, today, retry) {
+    val scope = rememberCoroutineScope()
+    fun goToTop() { scope.launch { scroll.scrollTo(0) } }
+    fun back() {
+        if (selected != null) selected = null else monthNumber = null
+        goToTop()
+    }
+    BackHandler(enabled = monthNumber != null, onBack = ::back)
+
+    val result by produceState<Result<JourneyYear>?>(null, year, today, retry) {
         value = null
         value = try {
-            Result.success(load(month))
+            Result.success(load(year))
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             Result.failure(e)
         }
     }
-    Text(stringResource(R.string.journey_title), style = MaterialTheme.typography.displaySmall)
-    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        FilterChip(streakView, { streakView = true }, { Text(stringResource(R.string.journey_streak)) })
-        FilterChip(!streakView, { streakView = false }, { Text(stringResource(R.string.journey_activity)) })
-    }
-
     val data = result?.getOrNull()
-    if (data == null || data.month != month) {
+    if (data == null || data.year != year) {
+        Text(stringResource(R.string.journey_title), style = MaterialTheme.typography.displaySmall)
         if (result?.isFailure == true) {
             Text(stringResource(R.string.data_error), color = MaterialTheme.colorScheme.error)
             OutlinedButton(onClick = { retry++ }) { Text(stringResource(R.string.try_again)) }
@@ -85,55 +95,177 @@ internal fun JourneyScreen(
         return
     }
 
-    if (streakView) {
-        Text(
-            stringResource(R.string.journey_streak_summary, data.streak.current, data.streak.longest, data.streak.earned),
-            style = MaterialTheme.typography.bodyLarge,
+    val month = monthNumber?.let { YearMonth.of(year, it) }
+    val chosen = selected?.let(LocalDate::parse)
+    if (month == null) {
+        Text(stringResource(R.string.journey_title), style = MaterialTheme.typography.displaySmall)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(!streakView, { streakView = false }, { Text(stringResource(R.string.journey_activity)) })
+            FilterChip(streakView, { streakView = true }, { Text(stringResource(R.string.journey_streak)) })
+        }
+        PeriodPicker(
+            year.toString(), R.string.journey_previous_year, R.string.journey_next_year,
+            canGoBack = year > data.earliest.year, canGoForward = year < today.year,
+            earlier = { year-- }, later = { year++ },
         )
+        val summary = if (streakView) {
+            stringResource(R.string.journey_streak_summary, data.streak.current, data.streak.longest, data.streak.earned)
+        } else {
+            stringResource(R.string.journey_active_days, data.days.values.count { it.activity.hasRecords })
+        }
+        Text(summary, style = MaterialTheme.typography.bodyLarge)
+        OutlinedButton(onClick = {
+            monthNumber = if (year == today.year) today.monthValue else 12
+            goToTop()
+        }, modifier = Modifier.heightIn(min = 48.dp)) {
+            Text(stringResource(R.string.journey_open_months))
+        }
+        YearDots(data, streakView)
+        Text(
+            stringResource(if (streakView) R.string.journey_streak_legend else R.string.journey_activity_legend),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    } else if (chosen == null) {
+        TextButton(onClick = ::back, modifier = Modifier.heightIn(min = 48.dp)) {
+            Text(stringResource(R.string.journey_back_year))
+        }
+        Text(stringResource(if (streakView) R.string.journey_streak else R.string.journey_activity),
+            style = MaterialTheme.typography.headlineMedium)
+        PeriodPicker(
+            month.format(monthFormat), R.string.previous_month, R.string.next_month,
+            canGoBack = month.monthValue > 1,
+            canGoForward = month.monthValue < 12 && month < YearMonth.from(today),
+            earlier = { monthNumber = month.monthValue - 1 },
+            later = { monthNumber = month.monthValue + 1 },
+        )
+        for (dayOfMonth in minOf(month.lengthOfMonth(), if (month == YearMonth.from(today)) today.dayOfMonth else 31) downTo 1) {
+            val date = month.atDay(dayOfMonth)
+            val day = data.days.getValue(date)
+            val status = if (streakView) day.streak.label else if (day.activity.hasRecords) R.string.activity_recorded else R.string.no_activity_records
+            Surface(
+                onClick = { selected = date.toString(); goToTop() },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                color = MaterialTheme.colorScheme.surface,
+                shape = MaterialTheme.shapes.medium,
+            ) {
+                Column(Modifier.padding(8.dp, 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(date.format(recordDateFormat), style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        stringResource(status),
+                        color = if (day.activity.hasRecords && !streakView || streakView && day.streak == DayStatus.EARNED) {
+                            MaterialTheme.colorScheme.primary
+                        } else MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+            }
+        }
+    } else {
+        TextButton(onClick = ::back, modifier = Modifier.heightIn(min = 48.dp)) {
+            Text(stringResource(R.string.journey_back_month))
+        }
+        JourneyDate(data, chosen, streakView, correctRoutines, openLogs)
     }
-    fun move(to: YearMonth) {
-        displayed = to.toString()
-        selected = maxOf(data.start, minOf(to.atDay(1), today)).toString()
-    }
+}
+
+@Composable
+private fun PeriodPicker(
+    title: String,
+    previousLabel: Int,
+    nextLabel: Int,
+    canGoBack: Boolean,
+    canGoForward: Boolean,
+    earlier: () -> Unit,
+    later: () -> Unit,
+) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        MonthButton("‹", R.string.previous_month, month > YearMonth.from(data.start)) { move(month.minusMonths(1)) }
-        Text(month.format(monthFormat), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-        MonthButton("›", R.string.next_month, month < YearMonth.from(today)) { move(month.plusMonths(1)) }
+        PeriodButton("‹", previousLabel, canGoBack, earlier)
+        Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+        PeriodButton("›", nextLabel, canGoForward, later)
     }
-    val chosen = LocalDate.parse(selected)
-    Column(Modifier.horizontalScroll(rememberScrollState())) {
-        Row {
-            DayOfWeek.entries.forEach {
-                Box(Modifier.size(48.dp, 30.dp), contentAlignment = Alignment.Center) {
-                    Text(it.getDisplayName(TextStyle.NARROW, journeyLocale), style = MaterialTheme.typography.labelMedium)
-                }
-            }
-        }
-        for (week in calendarWeeks(month)) {
-            Row {
-                for (date in week) {
+}
+
+@Composable
+private fun PeriodButton(symbol: String, label: Int, enabled: Boolean, change: () -> Unit) {
+    val description = stringResource(label)
+    OutlinedButton(onClick = change, enabled = enabled, modifier = Modifier.heightIn(min = 48.dp)) {
+        Text(symbol, Modifier.clearAndSetSemantics { contentDescription = description })
+    }
+}
+
+@Composable
+private fun YearDots(data: JourneyYear, streakView: Boolean) {
+    val colors = MaterialTheme.colorScheme
+    Surface(color = colors.surface, shape = MaterialTheme.shapes.large) {
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            for (startMonth in 1..10 step 3) {
+                val month = YearMonth.of(data.year, startMonth)
+                val weeks = remember(data.year, startMonth) { calendarWeeks(month, 3) }
+                val names = (0L..2L).map { month.plusMonths(it).month.getDisplayName(TextStyle.SHORT, journeyLocale) }
+                val count = weeks.sumOf { week -> week.count { date ->
                     val day = date?.let(data.days::get)
-                    if (date == null || day == null) {
-                        Box(Modifier.size(48.dp))
-                    } else {
-                        CalendarDay(date, day, streakView, date == chosen, date <= data.today) {
-                            selected = date.toString()
+                    if (streakView) day?.streak == DayStatus.EARNED else day?.activity?.hasRecords == true
+                } }
+                val announcement = stringResource(
+                    if (streakView) R.string.journey_quarter_streak else R.string.journey_quarter_activity,
+                    names.first(), names.last(), count,
+                )
+                Column(
+                    Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = announcement },
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    BoxWithConstraints(Modifier.fillMaxWidth()) {
+                        val gap = 8.dp
+                        val diameter = minOf(8.dp, (maxWidth - gap * (weeks.size - 1)) / weeks.size)
+                        val step = diameter + gap
+                        val first = month.atDay(1)
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Box(Modifier.fillMaxWidth()) {
+                                names.forEachIndexed { index, name ->
+                                    val start = month.plusMonths(index.toLong()).atDay(1)
+                                    val column = (start.dayOfYear - first.dayOfYear + first.dayOfWeek.value - 1) / 7
+                                    Text(name, Modifier.offset(x = step * column), style = MaterialTheme.typography.labelMedium)
+                                }
+                            }
+                            Canvas(Modifier.fillMaxWidth().height(104.dp)) {
+                                val radius = diameter.toPx() / 2
+                                if (radius <= 0f) return@Canvas
+                                weeks.forEachIndexed { column, week ->
+                                    week.forEachIndexed row@ { row, date ->
+                                        if (date == null || date > data.today || date < data.earliest) return@row
+                                        val day = data.days.getValue(date)
+                                        val active = if (streakView) day.streak == DayStatus.EARNED else day.activity.hasRecords
+                                        val center = Offset(column * step.toPx() + radius, row * step.toPx() + radius)
+                                        if (streakView && day.streak == DayStatus.PROTECTED) {
+                                            drawCircle(colors.primary, (radius - 0.5.dp.toPx()).coerceAtLeast(0f), center, style = Stroke(1.dp.toPx()))
+                                        } else {
+                                            drawCircle(if (active) colors.primary else colors.outline, radius, center)
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
                 }
             }
         }
     }
-    Text(
-        stringResource(if (streakView) R.string.journey_streak_legend else R.string.journey_activity_legend),
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        style = MaterialTheme.typography.bodySmall,
-    )
-    data.days[chosen]?.let { day ->
+}
+
+@Composable
+private fun JourneyDate(
+    data: JourneyYear,
+    chosen: LocalDate,
+    streakView: Boolean,
+    correctRoutines: (LocalDate) -> Unit,
+    openLogs: (LocalDate) -> Unit,
+) {
+    val day = data.days[chosen]
+    if (day != null) {
         Surface(color = MaterialTheme.colorScheme.surface, shape = MaterialTheme.shapes.large) {
             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(chosen.format(recordDateFormat), style = MaterialTheme.typography.titleMedium)
@@ -160,76 +292,17 @@ internal fun JourneyScreen(
                     Text(stringResource(R.string.journey_logged_records, day.activity.logs.size))
                 }
                 if (chosen >= data.start && chosen <= data.today) {
-                    androidx.compose.material3.TextButton(onClick = { correctRoutines(chosen) }) {
+                    TextButton(onClick = { correctRoutines(chosen) }) {
                         Text(stringResource(R.string.routine_correct))
                     }
-                    androidx.compose.material3.TextButton(onClick = { openLogs(chosen) }) {
-                        Text(stringResource(R.string.journey_open_logs))
-                    }
+                }
+                TextButton(onClick = { openLogs(chosen) }) {
+                    Text(stringResource(R.string.journey_open_logs))
                 }
             }
         }
     }
 }
-
-@Composable
-private fun MonthButton(symbol: String, label: Int, enabled: Boolean, change: () -> Unit) {
-    val description = stringResource(label)
-    OutlinedButton(onClick = change, enabled = enabled, modifier = Modifier.heightIn(min = 48.dp)) {
-        Text(symbol, Modifier.clearAndSetSemantics { contentDescription = description })
-    }
-}
-
-@Composable
-private fun CalendarDay(
-    date: LocalDate,
-    day: JourneyDay,
-    streakView: Boolean,
-    isSelected: Boolean,
-    enabled: Boolean,
-    select: () -> Unit,
-) {
-    val filled = if (streakView) day.streak == DayStatus.EARNED else day.activity.hasRecords
-    val colors = MaterialTheme.colorScheme
-    val status = if (streakView) day.streak.label else if (filled) R.string.activity_recorded else R.string.no_activity_records
-    val description = stringResource(R.string.day_streak_semantics, date.format(recordDateFormat), stringResource(status))
-    Surface(
-        onClick = select,
-        enabled = enabled,
-        modifier = Modifier.size(48.dp),
-        color = colors.background,
-    ) {
-        Surface(
-            modifier = Modifier.padding(3.dp).clearAndSetSemantics {
-                contentDescription = description
-                selected = isSelected
-            },
-            color = when {
-                filled -> colors.primary
-                enabled -> colors.surfaceVariant
-                else -> colors.surface
-            },
-            contentColor = if (filled) colors.onPrimary else colors.onSurface,
-            shape = MaterialTheme.shapes.small,
-            border = if (isSelected) androidx.compose.foundation.BorderStroke(2.dp, colors.onSurface) else null,
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                Text(
-                    date.dayOfMonth.toString() + if (streakView) day.streak.symbol else "",
-                    style = MaterialTheme.typography.labelMedium,
-                )
-            }
-        }
-    }
-}
-
-private val DayStatus.symbol: String
-    get() = when (this) {
-        DayStatus.PROTECTED -> " ◇"
-        DayStatus.NEUTRAL -> " ○"
-        DayStatus.MISSED -> " ×"
-        else -> ""
-    }
 
 private val DayStatus.label: Int
     get() = when (this) {

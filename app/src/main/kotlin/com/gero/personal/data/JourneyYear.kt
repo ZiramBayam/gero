@@ -3,7 +3,6 @@ package com.gero.personal.data
 import com.gero.personal.domain.DayStatus
 import com.gero.personal.domain.StreakStats
 import java.time.LocalDate
-import java.time.YearMonth
 
 internal data class RecordedActivity(
     val routineTitles: List<String> = emptyList(),
@@ -22,9 +21,10 @@ internal data class JourneyDay(
     val activity: RecordedActivity = RecordedActivity(),
 )
 
-internal data class JourneyMonth(
-    val month: YearMonth,
+internal data class JourneyYear(
+    val year: Int,
     val start: LocalDate,
+    val earliest: LocalDate,
     val today: LocalDate,
     val days: Map<LocalDate, JourneyDay>,
     val streak: StreakStats,

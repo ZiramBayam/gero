@@ -64,6 +64,20 @@ class DailyPlanDeviceTest {
     }
 
     @Test
+    fun yearlyActivityKeepsRecoverySeparateFromAnEarnedStreak() = runBlocking {
+        withStore { store ->
+            val date = store.start(StarterPlan()).date
+            store.complete(date.toString(), "oral_am")
+            store.checkIn(date, CheckIn(mode = DayMode.RECOVERY, sleepMinutes = 180))
+            val year = store.journey(date.year)
+            assertEquals(date.lengthOfYear(), year.days.size)
+            assertEquals(listOf(date), year.days.filterValues { it.activity.hasRecords }.keys.toList())
+            assertEquals(DayStatus.PROTECTED, year.days.getValue(date).streak)
+            assertEquals(0, year.streak.earned)
+        }
+    }
+
+    @Test
     fun repeatedStartKeepsSettingsAndRealHistory() = runBlocking {
         withStore { store ->
             val first = store.start(StarterPlan(dailyFoodBudget = 21_000))
