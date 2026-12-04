@@ -46,7 +46,8 @@ class CheckInComposeTest {
         compose.onNodeWithText("Akan disimpan sebagai 01:00").assertIsDisplayed()
         field.performTextInput("6")
         compose.onNodeWithText("Akan disimpan sebagai 16:00").assertIsDisplayed()
-        field.performImeAction().assertTextContains("16:00")
+        field.performImeAction()
+        field.assertTextContains("16:00")
         compose.runOnIdle { assertEquals("16:00", value.value) }
     }
 }
